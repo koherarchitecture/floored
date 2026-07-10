@@ -1,0 +1,782 @@
+{
+  "_note": "Floored WORLDS pool (v2, HARDENED 24 Jun 2026). 27 images: 12 anchor worlds (wd*) + 15 cross-cutting (wx*) = 55.6% cross-cutting — raised from 42% to push the correct-read rate down toward ~30% (harder, longer games). 8 clean anchors were dropped in favour of their cross-cutting siblings, so NO world is lost: the stock floor survives as wx01/wx02 (empty floor / lone trader), the casino as wx10 (dawn casino), the operating theatre as wx06 (surgery gallery), the auction as wx12, the greenhouse as wx13, the server room as wx04, the observatory as wx15, the racetrack as wx08. Each entry: img · world (not surfaced) · desc (Claude-written from vision; the live read is built from these by describeLLM2 — qualities only, NO literal place/objects) · tags (felt poles, DEMOTED — for the winnability sim + deterministic describe() fallback).",
+  "pool": [
+    {
+      "img": "wd02.jpg",
+      "world": "office",
+      "desc": "An open-plan office in flat daylight — long rows of desks and screens, glass meeting rooms, no one rushing. Steady, collaborative, routine work done shoulder to shoulder.",
+      "tags": [
+        "low-key",
+        "ordered",
+        "plain",
+        "crowded"
+      ]
+    },
+    {
+      "img": "wd04.jpg",
+      "world": "microscope lab",
+      "desc": "A figure bent to a microscope at a clean bench, tubes and instruments laid out in order. Patient, exacting, solitary; work that rewards stillness and a close, careful eye.",
+      "tags": [
+        "exacting",
+        "solitary",
+        "clinical",
+        "slow"
+      ]
+    },
+    {
+      "img": "wd05.jpg",
+      "world": "restaurant kitchen",
+      "desc": "A kitchen mid-service — flames up, steam rising, cooks plating in tight choreography under copper lamps. Hot, fast, made together under pressure, hands that don't stop.",
+      "tags": [
+        "fast",
+        "warm",
+        "crowded",
+        "high-stakes"
+      ]
+    },
+    {
+      "img": "wd07.jpg",
+      "world": "mission control",
+      "desc": "Banked desks of screens facing one wall of displays, operators watching, calm. Collective vigilance; work that is mostly reading and waiting until the one moment it isn't.",
+      "tags": [
+        "exacting",
+        "ordered",
+        "crowded",
+        "low-key"
+      ]
+    },
+    {
+      "img": "wd09.jpg",
+      "world": "night market",
+      "desc": "A night market jammed with stalls and hanging lights, steam and spilling goods, people shoulder to shoulder. Abundant, loud, sensory; trade made in the thick of the crowd, everything at once.",
+      "tags": [
+        "crowded",
+        "chaotic",
+        "warm",
+        "fast"
+      ]
+    },
+    {
+      "img": "wd10.jpg",
+      "world": "recording studio",
+      "desc": "A studio booth behind glass, a glowing desk, one figure at the work. Intimate, obsessive, solitary; the same thing made over and over until a small difference is right.",
+      "tags": [
+        "solitary",
+        "exacting",
+        "private",
+        "warm"
+      ]
+    },
+    {
+      "img": "wd11.jpg",
+      "world": "theatre stage",
+      "desc": "A lit stage seen from the dark house, figures mid-gesture, the set behind them. Spectacle and rehearsed risk; work made in front of others, prepared to the second yet alive in the moment.",
+      "tags": [
+        "seen",
+        "lavish",
+        "high-stakes",
+        "crowded"
+      ]
+    },
+    {
+      "img": "wd12.jpg",
+      "world": "climbing wall",
+      "desc": "A climber stretched across an overhang, chalked hands, the mat far below. Solo mastery and the body at its limit; patient, physical problem-solving, the risk held alone.",
+      "tags": [
+        "solitary",
+        "exacting",
+        "high-stakes",
+        "plain"
+      ]
+    },
+    {
+      "img": "wd13.jpg",
+      "world": "shipping port",
+      "desc": "From above, a container port at scale — fields of stacked steel, towering cranes, a ship along the quay. Vast, logistical, machine-run; work counted in tonnes and schedules, the human small against it.",
+      "tags": [
+        "ordered",
+        "clinical",
+        "slow",
+        "plain"
+      ]
+    },
+    {
+      "img": "wd15.jpg",
+      "world": "library",
+      "desc": "Tall stacks receding, a single lamp, one reader among the shelves. Quiet, accumulating, solitary; work that is mostly attention and time.",
+      "tags": [
+        "solitary",
+        "slow",
+        "private",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wd17.jpg",
+      "world": "hospital ward",
+      "desc": "A ward of beds in a row, monitors glowing, curtains half-drawn, a station at the end. Care and routine and quiet vulnerability; institutional tenderness, attention spread thin and steady.",
+      "tags": [
+        "clinical",
+        "low-key",
+        "ordered",
+        "crowded"
+      ]
+    },
+    {
+      "img": "wd19.jpg",
+      "world": "courtroom",
+      "desc": "A wood-panelled courtroom set for a contest — the raised bench, the witness stand, rows of benches, empty and formal. Adversarial and consequential; work that weighs things and puts them on the record.",
+      "tags": [
+        "exacting",
+        "seen",
+        "ordered",
+        "high-stakes"
+      ]
+    },
+    {
+      "img": "wx01.jpg",
+      "world": "empty trading floor",
+      "desc": "A trading floor after hours — terminals dark, chairs empty, the big boards still faintly lit. A place of crowds and speed, gone silent and still.",
+      "tags": [
+        "crowded",
+        "solitary",
+        "high-stakes",
+        "slow"
+      ]
+    },
+    {
+      "img": "wx02.jpg",
+      "world": "lone trader",
+      "desc": "One trader alone before a curved wall of glowing market screens, the rest of the floor dark. The roar of the market, held by a single quiet person.",
+      "tags": [
+        "solitary",
+        "crowded",
+        "fast",
+        "high-stakes"
+      ]
+    },
+    {
+      "img": "wx03.jpg",
+      "world": "crowded library",
+      "desc": "A grand reading room packed to every chair — papers, open books, a crowd bent over the long tables. A place built for hush, full of bustle.",
+      "tags": [
+        "crowded",
+        "solitary",
+        "chaotic",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wx04.jpg",
+      "world": "warm server room",
+      "desc": "Server racks housed in warm wooden cabinetry, machines glowing behind handcrafted wood. Cold infrastructure given the care of a craftsman's hand.",
+      "tags": [
+        "clinical",
+        "warm",
+        "ordered",
+        "solitary"
+      ]
+    },
+    {
+      "img": "wx05.jpg",
+      "world": "sterile kitchen",
+      "desc": "A spotless steel kitchen, gleaming and cold, not a cook in sight. The warmth of hospitality stripped back to clinical surfaces.",
+      "tags": [
+        "clinical",
+        "warm",
+        "low-key",
+        "plain"
+      ]
+    },
+    {
+      "img": "wx06.jpg",
+      "world": "surgery gallery",
+      "desc": "An operating theatre ringed by a crowded tier of onlookers leaning over the rail. The most exacting, private work, performed as public spectacle.",
+      "tags": [
+        "seen",
+        "private",
+        "exacting",
+        "high-stakes"
+      ]
+    },
+    {
+      "img": "wx07.jpg",
+      "world": "lab tour",
+      "desc": "A gleaming laboratory with a crowd filing through, watchers among the benches. Precise, solitary work, opened up to a moving crowd.",
+      "tags": [
+        "crowded",
+        "solitary",
+        "exacting",
+        "clinical"
+      ]
+    },
+    {
+      "img": "wx08.jpg",
+      "world": "empty racetrack",
+      "desc": "A racing circuit at dawn — no cars, empty stands, the track still and silent. A place made for speed, holding its breath.",
+      "tags": [
+        "fast",
+        "slow",
+        "plain",
+        "low-key"
+      ]
+    },
+    {
+      "img": "wx09.jpg",
+      "world": "gilded ward",
+      "desc": "Hospital beds beneath a gilded ceiling and a chandelier, ornament dripping over the monitors. Plain institutional care dressed in lavish gold.",
+      "tags": [
+        "lavish",
+        "plain",
+        "warm",
+        "clinical"
+      ]
+    },
+    {
+      "img": "wx10.jpg",
+      "world": "dawn casino",
+      "desc": "A casino at quiet dawn — machines dark, chairs up on the tables, the floor still and abandoned. The room of risk and noise, emptied and calm.",
+      "tags": [
+        "crowded",
+        "solitary",
+        "lavish",
+        "low-key"
+      ]
+    },
+    {
+      "img": "wx11.jpg",
+      "world": "wooden mission control",
+      "desc": "A control room of carved wood and brass dials set among glowing modern screens. Old craftsmanship and high technology, working as one.",
+      "tags": [
+        "clinical",
+        "warm",
+        "ordered",
+        "exacting"
+      ]
+    },
+    {
+      "img": "wx12.jpg",
+      "world": "lone auctioneer",
+      "desc": "A single auctioneer at a podium in a vast empty hall, no bidders, no crowd. The theatre of the sale, played to no one.",
+      "tags": [
+        "solitary",
+        "crowded",
+        "seen",
+        "high-stakes"
+      ]
+    },
+    {
+      "img": "wx13.jpg",
+      "world": "robotic greenhouse",
+      "desc": "A greenhouse where robotic arms and screen-tablets tend the rows of plants. Patient living growth, run by machines.",
+      "tags": [
+        "slow",
+        "clinical",
+        "warm",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wx14.jpg",
+      "world": "candlelit courtroom",
+      "desc": "A courtroom lit only by candles, warm and golden over the formal benches. The cold machinery of judgement, made intimate and soft.",
+      "tags": [
+        "warm",
+        "clinical",
+        "seen",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wx15.jpg",
+      "world": "festival observatory",
+      "desc": "An observatory at dusk with a festive crowd queueing at the telescope under string lights. Solitary cosmic looking, turned into a shared night out.",
+      "tags": [
+        "solitary",
+        "crowded",
+        "seen",
+        "slow"
+      ]
+    },
+    {
+      "img": "wd01.jpg",
+      "world": "stock-market floor",
+      "desc": "A trading floor mid-session — bodies pressed close at terminals, a wall of red and green figures overhead, everyone moving at once. Fast, charged, public work where money shifts by the second and nothing waits.",
+      "tags": [
+        "fast",
+        "crowded",
+        "high-stakes",
+        "seen"
+      ]
+    },
+    {
+      "img": "wd03.jpg",
+      "world": "racing track",
+      "desc": "A single car low and blurred through a corner, empty grandstands, red-and-white kerbs. Speed held at the edge of control — work measured in fractions of a second, machine and driver tuned to one line.",
+      "tags": [
+        "fast",
+        "exacting",
+        "high-stakes",
+        "clinical"
+      ]
+    },
+    {
+      "img": "wd06.jpg",
+      "world": "operating theatre",
+      "desc": "An operating theatre between cases — instruments laid in exact rows, monitors and lamps over a draped table, everything sterile and in its place. Exacting, high-stakes work where nothing is left to chance.",
+      "tags": [
+        "exacting",
+        "clinical",
+        "high-stakes",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wd08.jpg",
+      "world": "auction house",
+      "desc": "A dim panelled room, a single gilt-framed painting under a spotlight, a hushed seated row holding catalogues, one figure at the rostrum. Composed, high-stakes theatre where value is named aloud.",
+      "tags": [
+        "lavish",
+        "seen",
+        "high-stakes",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wd14.jpg",
+      "world": "greenhouse",
+      "desc": "Long glasshouse rows of young plants in soft even light, hand tools resting in the aisle, no one about. Slow, patient, tended work that moves at the pace of growing things.",
+      "tags": [
+        "slow",
+        "ordered",
+        "plain",
+        "solitary"
+      ]
+    },
+    {
+      "img": "wd16.jpg",
+      "world": "casino",
+      "desc": "A casino floor after dark — green felt tables and glowing machines on deep red carpet, no windows, no clocks. Charged, artificial, high-stakes work built to keep you in the game.",
+      "tags": [
+        "lavish",
+        "high-stakes",
+        "seen",
+        "chaotic"
+      ]
+    },
+    {
+      "img": "wd18.jpg",
+      "world": "server room",
+      "desc": "Cold aisles of humming server racks in blue light, cabling looped with obsessive neatness, not a person in sight. Ordered, unmanned infrastructure that runs itself and must never stop.",
+      "tags": [
+        "clinical",
+        "ordered",
+        "solitary",
+        "plain"
+      ]
+    },
+    {
+      "img": "wd20.jpg",
+      "world": "observatory",
+      "desc": "A domed observatory open to the night, a great telescope angled at the stars, banks of instruments glowing faintly, one small figure below. Vast, patient, solitary work done in the dark.",
+      "tags": [
+        "solitary",
+        "slow",
+        "clinical",
+        "private"
+      ]
+    },
+    {
+      "img": "wd21.jpg",
+      "world": "temple interior",
+      "desc": "A temple hall at worship hour — rows of oil lamps and drifting incense, devotees seated on the stone floor facing a far shrine, soft light through the columns. Hushed, communal, devotional time kept slowly.",
+      "tags": [
+        "slow",
+        "warm",
+        "crowded",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wd22.jpg",
+      "world": "construction site",
+      "desc": "A high-rise going up — a tower crane swinging a steel beam over half-built concrete floors wrapped in scaffolding, workers in hi-vis among stacked rebar and formwork. Rough, physical, collective work out in the open.",
+      "tags": [
+        "chaotic",
+        "crowded",
+        "high-stakes",
+        "plain"
+      ]
+    },
+    {
+      "img": "wd23.jpg",
+      "world": "newsroom",
+      "desc": "An open newsroom on deadline — long rows of double monitors, a back wall of live feeds and world clocks, people on calls and heads-down at screens. Fast, collective, screen-bound work against the clock.",
+      "tags": [
+        "fast",
+        "crowded",
+        "clinical",
+        "seen"
+      ]
+    },
+    {
+      "img": "wd24.jpg",
+      "world": "counselling room",
+      "desc": "A quiet consulting room — two soft armchairs across a low table with a box of tissues, a couch and a shelf of books, a plant in the warm lamp-light. Private, calm, one-to-one listening work.",
+      "tags": [
+        "private",
+        "warm",
+        "low-key",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wd25.jpg",
+      "world": "orchard",
+      "desc": "Long open-air rows under even daylight, low repeated forms running to the edge of the plot, a few hand-tools left in the aisle, no one about. Slow, seasonal, solitary outdoor work, the same task repeated down the line.",
+      "tags": [
+        "slow",
+        "plain",
+        "low-key",
+        "warm"
+      ]
+    },
+    {
+      "img": "wd26.jpg",
+      "world": "control tower",
+      "desc": "An airport tower cab at dusk — controllers at a curved bank of glowing radar and data screens, slanted glass looking down on runways and aircraft lights. Calm, exacting, high-stakes vigilance, mostly watching until it is not.",
+      "tags": [
+        "clinical",
+        "exacting",
+        "high-stakes",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wd27.jpg",
+      "world": "garment factory",
+      "desc": "A garment factory floor down its length — rows of workers at industrial sewing machines, blue bins spilling cut cloth, hard fluorescent light overhead. Fast, crowded, repetitive piecework that never slows.",
+      "tags": [
+        "fast",
+        "crowded",
+        "plain",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wd28.jpg",
+      "world": "fine-dining room",
+      "desc": "A fine-dining room set before service — round tables in white linen, polished glasses and folded napkins, plush chairs under soft pendant light. Lavish, composed, front-of-house hospitality.",
+      "tags": [
+        "lavish",
+        "seen",
+        "warm",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wd29.jpg",
+      "world": "dance studio",
+      "desc": "A rehearsal studio — a long mirrored wall and a wooden barre, pale sprung floor, daylight from high windows, the room waiting and empty. Disciplined, repetitive, watched-by-the-mirror work.",
+      "tags": [
+        "exacting",
+        "plain",
+        "ordered",
+        "seen"
+      ]
+    },
+    {
+      "img": "wd30.jpg",
+      "world": "mountain ridge",
+      "desc": "A roped team on a high snow ridge under a vast pale sky — ice axes, heavy packs, a single line of figures along the crest, distance falling away on both sides. Slow, exposed, high-stakes work in the cold.",
+      "tags": [
+        "slow",
+        "high-stakes",
+        "plain",
+        "solitary"
+      ]
+    },
+    {
+      "img": "wd31.jpg",
+      "world": "airport terminal",
+      "desc": "An airport departures hall — a long run of check-in counters and snaking queue barriers under a vast glass roof, travellers wheeling cases across the polished floor. Busy, public, transit work that never closes.",
+      "tags": [
+        "crowded",
+        "fast",
+        "seen",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wd32.jpg",
+      "world": "hotel lobby",
+      "desc": "A grand hotel lobby — a long marble reception desk with staff behind it, chandeliers and lounge chairs, a guest checking in with a suitcase. Polished, hospitable, composed service.",
+      "tags": [
+        "lavish",
+        "ordered",
+        "seen",
+        "warm"
+      ]
+    },
+    {
+      "img": "wd33.jpg",
+      "world": "barbershop",
+      "desc": "A warm wood-panelled room of chairs before tall mirrors, bottles and small tools lined along the counter, one person attended closely by another. Unhurried, social, one-to-one work done up close.",
+      "tags": [
+        "warm",
+        "low-key",
+        "seen",
+        "plain"
+      ]
+    },
+    {
+      "img": "wd34.jpg",
+      "world": "sports stadium",
+      "desc": "A packed stadium at match time — tiers of crowd rising around a floodlit green pitch, everyone turned the same way. Charged, collective spectacle at full volume.",
+      "tags": [
+        "crowded",
+        "fast",
+        "seen",
+        "high-stakes"
+      ]
+    },
+    {
+      "img": "wd35.jpg",
+      "world": "swimming pool",
+      "desc": "An indoor competition pool — marked lanes with swimmers training lengths, starting blocks under a high vaulted roof, turquoise water and reflections. Repetitive, disciplined, solitary effort in company.",
+      "tags": [
+        "exacting",
+        "ordered",
+        "plain",
+        "solitary"
+      ]
+    },
+    {
+      "img": "wd36.jpg",
+      "world": "vineyard",
+      "desc": "A sloped expanse in warm low light, rows running away downhill, a scatter of people working along them in the open, baskets set at the row-ends. Seasonal, communal, outdoor work tied to the turning year.",
+      "tags": [
+        "slow",
+        "warm",
+        "crowded",
+        "plain"
+      ]
+    },
+    {
+      "img": "wd37.jpg",
+      "world": "lighthouse",
+      "desc": "A lighthouse lamp room at dusk — the great glass lens lit and turning, a narrow walkway, the grey sea far below through the panes. Solitary, vigilant, remote keeping.",
+      "tags": [
+        "solitary",
+        "slow",
+        "private",
+        "high-stakes"
+      ]
+    },
+    {
+      "img": "wd38.jpg",
+      "world": "boxing gym",
+      "desc": "A raw room of worn mats and hanging weights under caged lights, a roped square behind, one person driving repeated effort into a heavy mass. Hard, physical, solitary training.",
+      "tags": [
+        "high-stakes",
+        "plain",
+        "solitary",
+        "fast"
+      ]
+    },
+    {
+      "img": "wd39.jpg",
+      "world": "veterinary clinic",
+      "desc": "A clinical room with a steel table under a bright lamp, supplies laid out on a tray, one person leaning in with careful gloved hands over a small living thing. Tender, exacting, high-stakes attention.",
+      "tags": [
+        "warm",
+        "exacting",
+        "clinical",
+        "high-stakes"
+      ]
+    },
+    {
+      "img": "wd40.jpg",
+      "world": "lecture hall",
+      "desc": "A tiered lecture hall — banked rows of students with open notebooks facing a lecturer at the board, a projector lit. Attentive, collective, routine learning.",
+      "tags": [
+        "crowded",
+        "ordered",
+        "low-key",
+        "seen"
+      ]
+    },
+    {
+      "img": "wd41.jpg",
+      "world": "brewery",
+      "desc": "A tall hall of gleaming steel tanks linked by pipes and gauges, one person checking a dial on the walkway above. Ordered, industrial, patient production that runs at its own slow pace.",
+      "tags": [
+        "clinical",
+        "ordered",
+        "plain",
+        "slow"
+      ]
+    },
+    {
+      "img": "wd42.jpg",
+      "world": "auto repair garage",
+      "desc": "A practical workspace of raised machinery and red tool cabinets, parts and round rubber stacked on an oil-marked floor, one person working underneath. Hands-on, solitary, problem-by-problem fixing.",
+      "tags": [
+        "plain",
+        "low-key",
+        "clinical",
+        "solitary"
+      ]
+    },
+    {
+      "img": "wd43.jpg",
+      "world": "firefighting",
+      "desc": "A crew moving fast through drifting smoke on a wet road, heavy lines run from a big red vehicle, everyone pulling together at once. Sudden, high-stakes, physical work done as a team.",
+      "tags": [
+        "high-stakes",
+        "fast",
+        "crowded",
+        "chaotic"
+      ]
+    },
+    {
+      "img": "wd44.jpg",
+      "world": "archaeological dig",
+      "desc": "An archaeological excavation — a neat grid of earth squares marked with string and tags, people kneeling to brush and trowel, finds trays at the edge. Patient, exacting, outdoor uncovering.",
+      "tags": [
+        "slow",
+        "exacting",
+        "plain",
+        "crowded"
+      ]
+    },
+    {
+      "img": "wd45.jpg",
+      "world": "recycling sorting plant",
+      "desc": "A recycling sorting hall — conveyor belts of mixed waste running between bins, workers in hi-vis picking and sorting, chutes and machinery overhead. Busy, cluttered, plain, hands-on work.",
+      "tags": [
+        "chaotic",
+        "plain",
+        "crowded",
+        "clinical"
+      ]
+    },
+    {
+      "img": "wd46.jpg",
+      "world": "mine",
+      "desc": "A dark cramped rock face lit only by headlamps, a heavy rig biting into stone, dust hanging in the beams, the space closing in. High-stakes, physical work far underground.",
+      "tags": [
+        "high-stakes",
+        "plain",
+        "chaotic",
+        "clinical"
+      ]
+    },
+    {
+      "img": "wd47.jpg",
+      "world": "banking hall",
+      "desc": "A grand banking hall — a long counter of teller windows behind a rope line, marble columns and a coffered ceiling, customers waiting in order. Formal, hushed, money-handling routine.",
+      "tags": [
+        "ordered",
+        "lavish",
+        "plain",
+        "low-key"
+      ]
+    },
+    {
+      "img": "wd48.jpg",
+      "world": "wind farm",
+      "desc": "Tall white forms turning slowly in rows across open green hills under a wide sky, one tiny figure at the foot of one of them. Vast, clean, slow-running outdoor infrastructure.",
+      "tags": [
+        "slow",
+        "plain",
+        "solitary",
+        "ordered"
+      ]
+    },
+    {
+      "img": "wd49.jpg",
+      "world": "greengrocer",
+      "desc": "Tiered crates of bright fresh goods spilling colour at an open stall, one person arranging the display by hand. Abundant, everyday, hands-on selling in the thick of it.",
+      "tags": [
+        "crowded",
+        "warm",
+        "plain",
+        "low-key"
+      ]
+    },
+    {
+      "img": "wd50.jpg",
+      "world": "conservation studio",
+      "desc": "A conservation studio — a conservator in white gloves leaning close to an old painting on an easel under bright lamps, fine tools and jars on a tray. Slow, exacting, solitary repair.",
+      "tags": [
+        "slow",
+        "exacting",
+        "solitary",
+        "private"
+      ]
+    },
+    { "img": "wd51.jpg", "world": "warehouse", "desc": "A vast indoor hall of towering steel racking running away in long aisles, a polished floor stretching to a far wall, even overhead light, no one in sight. Ordered, plain, impersonal space built to hold and move things at scale.", "tags": ["ordered", "plain", "clinical", "solitary"] },
+    { "img": "wd52.jpg", "world": "subway platform", "desc": "An empty tiled platform deep underground at a quiet hour, a long edge beside a dark tunnel mouth, a few benches, even light humming overhead. Plain, transient, in-between; waiting for movement that isn't here yet.", "tags": ["plain", "solitary", "low-key", "ordered"] },
+    { "img": "wd53.jpg", "world": "solar rooftop", "desc": "A flat open rooftop laid with neat rows of dark panels under a wide grey sky, a couple of thin masts rising at the edge, the low city beyond the rail. Exposed, clean, ordered; quietly humming outdoor infrastructure.", "tags": ["ordered", "plain", "clinical", "slow"] },
+    { "img": "wd54.jpg", "world": "drafting studio", "desc": "A bright open room of long empty tables under angled lamps, tall windows letting in flat daylight, a bare floor between them, no one at work. Spare, ordered, solitary; a place laid out for careful, heads-down making.", "tags": ["ordered", "exacting", "plain", "private"] },
+    { "img": "wd55.jpg", "world": "cold storage", "desc": "A chilled aisle between tall metal shelves stacked with plain crates, pale blue light and a faint mist in the air, a frosted floor. Cold, ordered, impersonal; everything held still and kept.", "tags": ["clinical", "ordered", "plain", "solitary"] },
+    { "img": "wd56.jpg", "world": "research station", "desc": "A small room banked with instrument panels and dials around a wide window onto a flat snow-covered emptiness under low cloud. Remote, exacting, solitary; watching and recording at the edge of nowhere.", "tags": ["solitary", "exacting", "clinical", "slow"] },
+    { "img": "wd57.jpg", "world": "museum gallery", "desc": "A hushed high-ceilinged hall, framed pictures evenly spaced on pale walls, a polished wooden floor roped into a path, tall arched windows, no one about. Formal, quiet, unhurried; a place made for slow looking.", "tags": ["ordered", "slow", "private", "lavish"] },
+    { "img": "wd59.jpg", "world": "print hall", "desc": "A long industrial hall of heavy steel rollers in rows, broad sheets threading up through the machines, hard light from a ribbed roof. Mechanical, repetitive, ordered; work that runs on and on down the line.", "tags": ["ordered", "plain", "clinical", "fast"] },
+    { "img": "wd60.jpg", "world": "cleanroom", "desc": "A corridor of glass walls onto bright bays of pale machines, yellow-lit benches and glossy floors sealed behind the panes, spotless. Exacting, clinical, controlled; precise work kept behind glass.", "tags": ["clinical", "exacting", "ordered", "private"] },
+    { "img": "wd61.jpg", "world": "car park", "desc": "A vast low concrete deck of empty painted bays and plain columns receding into dim light, a curving ramp sweeping through, no vehicles, no one. Plain, impersonal, in-between; a place only ever passed through.", "tags": ["plain", "ordered", "solitary", "low-key"] },
+    { "img": "wd62.jpg", "world": "water-treatment plant", "desc": "A wide concrete hall ringed with high strip windows, great round basins and curving steel walkways laced with pipes, one tiny figure far off. Industrial, ordered, slow; vast machinery turning over at its own quiet pace.", "tags": ["clinical", "ordered", "plain", "slow"] },
+    { "img": "wd64.jpg", "world": "turbine hall", "desc": "An immense hall with a long line of heavy green machine casings down a polished floor, a yellow crane riding the gantry overhead, high windows above. Vast, ordered, heavy; powerful machinery lined up and kept running.", "tags": ["ordered", "plain", "clinical", "high-stakes"] },
+    { "img": "wd65.jpg", "world": "rail yard", "desc": "A wide spread of parallel tracks crowded with long lines of containers and wagons under a pale flat sky, switches and signals threading between them. Vast, logistical, ordered; goods marshalled and moved by the trainload.", "tags": ["ordered", "plain", "slow", "crowded"] },
+    { "img": "wd66.jpg", "world": "call-centre floor", "desc": "An enormous floor of identical low desks in an endless grid, each with a screen and a handset, hard even light from a low ceiling, every chair empty. Crowded, plain, repetitive; many small stations packed close and all the same.", "tags": ["crowded", "plain", "ordered", "clinical"] },
+    { "img": "wd63.jpg", "world": "cable-car station", "desc": "A high glass-walled platform with one cabin waiting at the edge, thick cables running out through the panes toward snow-streaked peaks, no one about. Remote, transient, quiet; a threshold between here and the heights.", "tags": ["solitary", "plain", "slow", "low-key"] },
+    { "img": "wd69.jpg", "world": "vertical farm", "desc": "Tall racks of leafy green running back under strips of pink-purple light, a fine mist hanging in the narrow aisle. Clean, controlled, patient; living growth raised under glowing tubes.", "tags": ["ordered", "clinical", "slow", "warm"] },
+    { "img": "wd71.jpg", "world": "rocket hangar", "desc": "A towering enclosed hall with a tall white form held upright in scaffolding, gantries and hard work-lights all around it. Vast, exacting, high-stakes; something huge being readied with no room for error.", "tags": ["high-stakes", "ordered", "exacting", "plain"] },
+    { "img": "wd73.jpg", "world": "open quarry", "desc": "A vast stepped pit cut in rings down into pale rock, dirt haul-roads curling between the terraces, a lone machine far below. Raw, slow, exposed; ground worked open layer by layer.", "tags": ["plain", "slow", "high-stakes", "ordered"] },
+    { "img": "wd76.jpg", "world": "foundry", "desc": "A dark cavernous hall lit by the orange glare of molten metal in a great vessel, sparks scattering across the floor, heavy steel overhead. Hot, dangerous, elemental; brute heat handled with care.", "tags": ["high-stakes", "warm", "chaotic", "plain"] },
+    { "img": "wd77.jpg", "world": "dry dock", "desc": "The huge curved hull of a half-built vessel held in scaffolding under towering cranes at golden hour, long rails running out beneath it. Vast, slow, collective; something enormous taking shape over months.", "tags": ["high-stakes", "plain", "slow", "ordered"] },
+    { "img": "wd68.jpg", "world": "photo studio", "desc": "A bare room with two big soft lights on stands flanking a plain grey backdrop that sweeps down to a wooden floor, nothing else. Spare, controlled, waiting; a blank space set up to make an image.", "tags": ["ordered", "plain", "private", "low-key"] },
+    { "img": "wd70.jpg", "world": "planetarium", "desc": "A domed room of dim tiered seats facing a glowing spiral of stars across the curved ceiling, deep blue light all around. Hushed, vast, contemplative; a dark place made for looking up.", "tags": ["slow", "private", "seen", "low-key"] },
+    { "img": "wd72.jpg", "world": "radio telescope array", "desc": "Rows of huge white dishes all tilted the same way across flat open ground, marching back to the horizon. Vast, patient, solitary; great ears turned together at the sky.", "tags": ["ordered", "plain", "slow", "solitary"] },
+    { "img": "wd74.jpg", "world": "wind tunnel", "desc": "A smooth circular duct with a small winged shape held on a strut at its centre, even light wrapping around the curve. Exacting, clinical, controlled; one thing tested over and over in still air.", "tags": ["clinical", "exacting", "plain", "ordered"] },
+    { "img": "wd75.jpg", "world": "dam interior", "desc": "A long concrete corridor with a row of heavy green housings down one side and a great pipe running overhead toward a far light. Vast, ordered, heavy; quiet power held inside concrete.", "tags": ["ordered", "plain", "clinical", "slow"] },
+    { "img": "wd78.jpg", "world": "transit control room", "desc": "A dim room facing a wall of screens crowded with glowing network maps and live diagrams, empty chairs at the consoles below. Watchful, ordered, technical; everything tracked from one place.", "tags": ["clinical", "ordered", "exacting", "low-key"] },
+    { "img": "wd79b.jpg", "world": "baggage hall", "desc": "Long belts winding between steel chutes carry scattered cases under a high glass wall, no one in sight. Busy, mechanical, transient; things in motion that never quite stop.", "tags": ["ordered", "plain", "crowded", "fast"] },
+    { "img": "wd80.jpg", "world": "sorting hall", "desc": "A long curving belt of boxes threading through a bright shed of machinery and bins, a few figures working the line. Busy, repetitive, collective; a steady flow handled piece by piece.", "tags": ["ordered", "fast", "crowded", "plain"] },
+    { "img": "wd81.jpg", "world": "chemistry lab", "desc": "Long benches with flasks, tubing and tall hoods running down a bright room, daylight through the windows, no one at work. Exacting, clinical, solitary; careful, methodical work at the bench.", "tags": ["clinical", "exacting", "ordered", "plain"] },
+    { "img": "wd84.jpg", "world": "concrete vault", "desc": "A tall bare concrete chamber with blades of daylight falling through narrow slots onto an empty floor, deep silence. Austere, still, solitary; a stripped-down space that holds only light.", "tags": ["plain", "solitary", "slow", "ordered"] },
+    { "img": "wd85.jpg", "world": "ice rink", "desc": "A sheet of smooth white ice ringed by low boards and tiers of empty seats under a wooden roof, cold and still. Plain, ordered, waiting; a cold arena before anyone arrives.", "tags": ["plain", "ordered", "solitary", "low-key"] },
+    { "img": "wd86.jpg", "world": "velodrome", "desc": "A steeply banked wooden track curving around an open infield under a great vaulted glass roof, empty and quiet. Ordered, sweeping, expectant; a track built for speed, holding still.", "tags": ["ordered", "plain", "seen", "slow"] },
+    { "img": "wd87.jpg", "world": "gymnastics hall", "desc": "A bright hall of blue mats with a beam, bars and a vault set across the sprung floor, tall windows, no one training. Disciplined, ordered, expectant; apparatus laid out for exacting practice.", "tags": ["exacting", "ordered", "plain", "seen"] },
+    { "img": "wd89.jpg", "world": "glass atrium", "desc": "A tall white atrium open through many floors, glass-railed walkways and hanging greenery, daylight pouring from a glazed roof. Bright, airy, ordered; an open well of light at the heart of a building.", "tags": ["ordered", "lavish", "plain", "low-key"] },
+    { "img": "wd91.jpg", "world": "maintenance depot", "desc": "A vast empty shed lit by rows of high windows, long inspection pits cut into the concrete floor running away to a distant door. Plain, ordered, solitary; a big bare space built to work on big things.", "tags": ["plain", "ordered", "solitary", "low-key"] },
+    { "img": "wd93.jpg", "world": "aircraft hangar", "desc": "A huge enclosed hall with one large aircraft parked under a high girdered roof, tall windows down one wall, a polished floor. Vast, ordered, exacting; a great machine kept and checked under one roof.", "tags": ["ordered", "plain", "high-stakes", "clinical"] },
+    { "img": "wd82.jpg", "world": "assembly line", "desc": "A belt of identical green boards moving between rows of robotic arms down a long bright line, not a person in sight. Precise, repetitive, automated; the same exact motion made again and again.", "tags": ["ordered", "clinical", "exacting", "fast"] },
+    { "img": "wd88.jpg", "world": "meditation studio", "desc": "A calm bare room with neat rows of folded mats and cushions on a warm wood floor, plants on the sills, soft light from tall windows. Quiet, ordered, gentle; a plain room kept for stillness.", "tags": ["low-key", "private", "warm", "slow"] },
+    { "img": "wd90.jpg", "world": "metro carriage", "desc": "The inside of an empty carriage, rows of moulded seats and grab-poles under cool even light, closed doors at the end. Plain, transient, solitary; a small moving room with no one in it.", "tags": ["plain", "ordered", "low-key", "clinical"] },
+    { "img": "wd92.jpg", "world": "bus depot", "desc": "Rows of vehicles parked nose-out under a long lit canopy at dusk, wet tarmac glowing orange and blue, no one around. Ordered, still, quiet; a fleet at rest between the day's runs.", "tags": ["ordered", "plain", "low-key", "slow"] },
+    { "img": "wd94.jpg", "world": "records archive", "desc": "Narrow aisles between towering shelves packed solid with countless cases, receding back into the dim. Vast, accumulating, solitary; more held here than anyone could ever take in.", "tags": ["ordered", "solitary", "slow", "crowded"] },
+    { "img": "wd96.jpg", "world": "command room", "desc": "Curved rows of empty leather chairs with small microphones facing two big screens showing a world map, a podium between them. Formal, watchful, high-stakes; a room where consequential things are decided.", "tags": ["ordered", "seen", "exacting", "high-stakes"] },
+    { "img": "wd97.jpg", "world": "treatment room", "desc": "Two facing rows of grey reclining chairs, each with its own small monitor on a stand, in a bright spotless room, none of them occupied. Clinical, ordered, calm; a place of quiet, careful, repeated care.", "tags": ["clinical", "ordered", "low-key", "plain"] },
+    { "img": "wd99.jpg", "world": "tidal station", "desc": "A long channel of churning white water rushing out toward a low steel structure standing in a grey sea under heavy cloud. Powerful, relentless, exposed; raw force harnessed at the water's edge.", "tags": ["plain", "high-stakes", "chaotic", "slow"] },
+    { "img": "wd95.jpg", "world": "simulator cockpit", "desc": "A dark room walled on every side with banked instrument panels and small screens, a single seat at a dense central console. Intense, exacting, enclosed; every dial and switch within one person's reach.", "tags": ["clinical", "exacting", "high-stakes", "crowded"] },
+    { "img": "wd98.jpg", "world": "salt pools", "desc": "A flat grid of shallow pink pools divided by pale crusted ridges, running dead level to a hazy horizon. Vast, geometric, slow; the same shape repeated to the edge of sight.", "tags": ["ordered", "plain", "slow", "solitary"] },
+    { "img": "wd103.jpg", "world": "robot warehouse", "desc": "A tall warm-lit aisle of dense racking with low rounded machines lined up along the floor, waiting. Ordered, automated, quiet; a vast store that moves itself.", "tags": ["ordered", "clinical", "slow", "plain"] },
+    { "img": "wd104.jpg", "world": "expo hall", "desc": "A vast hall of bare metal booth frames and loose cabling on a polished floor, half-built and empty under a high roof. Plain, in-between, expectant; a big space part-way to becoming something.", "tags": ["plain", "ordered", "low-key", "solitary"] },
+    { "img": "wd102.jpg", "world": "cement plant", "desc": "A cluster of tall pale silos and crossing conveyors under a dusty grey sky, everything coated in fine pale powder. Plain, heavy, slow; bulk material moved and stored at scale.", "tags": ["plain", "ordered", "clinical", "slow"] },
+    { "img": "wd107.jpg", "world": "pump station", "desc": "A run of vivid blue pipes looping through valves and wheels above a plain concrete apron, open to a flat sky. Ordered, mechanical, plain; flow shaped and steered through metal.", "tags": ["ordered", "clinical", "plain", "slow"] },
+    { "img": "wd108.jpg", "world": "loading dock", "desc": "A long row of shuttered bays along a clean concrete apron under a flat roof, painted lines on the floor, nothing moving. Plain, ordered, in-between; a threshold for things coming and going.", "tags": ["plain", "ordered", "solitary", "low-key"] },
+    { "img": "wd110.jpg", "world": "aquaponics hall", "desc": "Bright rows of lush green leaves in long water channels under hard white light, the surface gleaming between them. Clean, vivid, ordered; abundant living growth raised indoors.", "tags": ["ordered", "clinical", "warm", "slow"] },
+    { "img": "wd112.jpg", "world": "greenhouse dome", "desc": "A grand glasshouse with lush plants crowding a raised walkway beneath a great arched roof of iron and glass, soft grey daylight. Warm, abundant, unhurried; a green world kept under glass.", "tags": ["warm", "slow", "ordered", "lavish"] },
+    { "img": "wd113.jpg", "world": "open notebook", "desc": "An open notebook under a warm desk lamp, both pages covered in close handwriting, a fountain pen laid across the spine, the wood glowing around it. Private, slow, absorbed; one person's thinking set down by hand.", "tags": ["warm", "private", "slow", "exacting"] },
+    { "img": "wd114.jpg", "world": "cluttered desk", "desc": "A desk corner strewn with overlapping papers and yellow sticky notes, a half-drunk mug and a pen among them, warm low light. Busy, lived-in, overloaded; more started than finished.", "tags": ["chaotic", "warm", "crowded", "low-key"] },
+    { "img": "wd115.jpg", "world": "glowing screen", "desc": "A single screen alone in a dark room, dense lines of code threaded through with glowing blue filaments, a keyboard faint below. Focused, technical, late; the world narrowed to one bright rectangle.", "tags": ["clinical", "exacting", "fast", "private"] },
+    { "img": "wd116.jpg", "world": "cable tangle", "desc": "A close mass of bright cables — red, green, orange, blue — looping into a dark panel of ports. Tangled, busy, intricate; many small connections crowded together.", "tags": ["chaotic", "crowded", "plain", "clinical"] },
+    { "img": "wd117.jpg", "world": "control panel", "desc": "A worn metal panel up close: rows of round dials with trembling needles, toggle switches and small gauges. Exacting, analogue, watchful; everything read and set by hand.", "tags": ["exacting", "ordered", "clinical", "high-stakes"] },
+    { "img": "wd119.jpg", "world": "tidy desk", "desc": "A pale wooden desk from above, bare but for a closed laptop, a slim shut notebook and a single pen, neatly squared. Spare, calm, ordered; a clear surface waiting to be begun.", "tags": ["ordered", "plain", "low-key", "private"] },
+    { "img": "wd120.jpg", "world": "whiteboard", "desc": "A whiteboard filled edge to edge with hand-drawn boxes, arrows and a small bar chart, a hand still holding the marker. Busy, working-it-out, fast; a problem mapped in the open.", "tags": ["crowded", "exacting", "fast", "ordered"] },
+    { "img": "wd121.jpg", "world": "ledger book", "desc": "An open ledger in warm light, ruled columns filled with rows of close handwritten figures, a pen resting across them. Patient, exacting, private; a careful account kept line by line.", "tags": ["private", "slow", "exacting", "plain"] },
+    { "img": "wd122.jpg", "world": "stack of books", "desc": "A stack of well-worn books on a desk by a bright window, coloured slips and ribbons marking dozens of places inside. Slow, accumulating, warm; long reading carried in the margins.", "tags": ["slow", "warm", "private", "crowded"] }
+  ]
+}

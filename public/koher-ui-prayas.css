@@ -1,0 +1,1278 @@
+/* ═══════════════════════════════════════════════════════════════
+   Koher UI System — Prayas Register v0.2.0
+   Skill-version of koher-ui.css in the frontend-design-prayas
+   visual language. A VERSION, not a replacement — koher-ui.css
+   remains the muted system; tools choose by stylesheet link.
+
+   Drop-in contract: identical class API and data-theme attribute
+   as koher-ui.css v0.7.0. A tool versions its frontend by swapping
+     <link rel="stylesheet" href="koher-ui.css">
+   for
+     <link rel="stylesheet" href="koher-ui-prayas.css">
+   No HTML changes required.
+
+   Usage:
+     <body class="k" data-theme="coherence|playshape|fragment|sensorium">
+
+   Fonts (load before this stylesheet):
+     Vesper Libre (400,500,700), Martian Mono (400,700)
+
+   Register: PAINTED (declarative) carrying the SDC structure.
+   The three layers wear the three palette families —
+     Q = green (AI reads), R = madder mass (code judges),
+     L = saffron (AI narrates) — GEN-2 chord —
+   so the architecture is visible in colour, not just markers.
+
+   Per-tool devices (from the skill's NEVER_USE_AGAIN device pool):
+     coherence  — diagonal hard meeting of green/magenta fields (p_23)
+     playshape  — radial colour-burst wedges (p_38)
+     fragment   — scattered white dots / starry void (p_37, d_6)
+     sensorium  — single warm light on dark maroon (p_34)
+
+   Source of truth: ui-system/koher-ui-prayas.css
+   Reference: ui-system/reference-prayas.html
+   Not yet translated in v0.2: the Editorial Surface register
+   (k-mast, k-hero, k-sheet, k-curriculum, k-dialogue…) — tools
+   needing it stay on koher-ui.css until v0.3.
+   ═══════════════════════════════════════════════════════════════ */
+
+
+/* ── Reset ──────────────────────────────────────────────────────── */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+
+/* ── Base tokens ────────────────────────────────────────────────── */
+
+.k {
+  /* The painted ground — never #000 (GEN-2: violet-black) */
+  --bg: #16081e;
+  --bg-deep: #0e0414;
+  --border-dark: #2c1838;
+
+  /* The masses (shared palette, every theme draws from these) */
+  --cobalt: #1e7a3c;
+  --cobalt-deep: #14542a;
+  --red: #c02848;
+  --red-hot: #d83860;
+  --vermilion: #e05420;
+  --gold: #e87818;
+  --amber: #f09030;
+  --teal: #1e7a3c;
+
+  /* Accent — per-theme override below */
+  --accent: #e05420;
+  --accent-hover: #c44410;
+  --accent-bg: rgba(224, 84, 32, 0.14);
+  --accent-disabled: #6a2c20;
+
+  /* Light surfaces — warm sheet, never sRGB white */
+  --surface: #f5edda;
+  --surface-border: #e6d8bc;
+  --surface-inner: #ece0c8;
+
+  /* Ink — text on light surfaces */
+  --ink: #201408;
+  --ink2: #46382a;
+  --ink3: #6e5c48;
+
+  /* Light — text on the dark ground */
+  --light: #f5edda;
+  --light2: #b4a8b4;
+  --light3: #8a7c8a;
+
+  --char-count: var(--light3);
+
+  /* Score system */
+  --score-track: #decfb0;
+  --score-fill: #a89070;
+
+  /* Three-state system — vivid but semantic */
+  --state-solid: #2e6e30;
+  --state-examine: #9a6210;
+
+  /* Editorial states */
+  --error: #8b1838;
+  --error-bg: rgba(139, 36, 24, 0.08);
+
+  /* The three layers wear the three families (Q/R/L) */
+  --layer-q: var(--cobalt);
+  --layer-r: var(--red);
+  --layer-l: var(--gold);
+
+  /* Typography — written origin + mono machinery (no Fraunces, no Plex) */
+  --font-display: 'Vesper Libre', serif;
+  --font-body: 'Vesper Libre', serif;
+  --font-label: 'Martian Mono', monospace;
+  --font-mono: 'Martian Mono', monospace;
+
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--light);
+  background: var(--bg);
+  position: relative;
+}
+
+.k a { color: var(--accent); text-decoration: none; }
+.k a:hover { text-decoration: underline; }
+.k input, .k textarea { font: inherit; color: inherit; }
+.k button { font: inherit; }
+
+
+/* ── Per-theme painted ground devices ───────────────────────────── */
+/* Each theme paints its device behind the content via a fixed
+   ::before on .k. No HTML required — the device arrives with the
+   theme. Content sits above (z-index). Devices are flat and
+   hard-edged where the register asks for it; opacity tuned so
+   text on the ground stays at contrast. */
+
+.k::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.k > * { position: relative; z-index: 1; }
+
+/* coherence — diagonal hard meeting of cobalt and teal fields (p_23/p_18):
+   two flat fields entering from the top-right corner along hard diagonals */
+[data-theme="coherence"].k::before {
+  background:
+    linear-gradient(244deg, rgba(30, 122, 60, 0.32) 0%, rgba(30, 122, 60, 0.32) 18%, transparent 18.4%),
+    linear-gradient(238deg, rgba(176, 52, 104, 0.42) 0%, rgba(176, 52, 104, 0.42) 34%, transparent 34.5%);
+}
+
+/* playshape — radial colour-burst wedges from an off-centre point (p_38) */
+[data-theme="playshape"].k::before {
+  background: conic-gradient(from 12deg at 88% 12%,
+    rgba(232, 120, 24, 0.34) 0deg 22deg, transparent 22deg 38deg,
+    rgba(192, 40, 72, 0.32) 38deg 58deg, transparent 58deg 76deg,
+    rgba(30, 122, 60, 0.28) 76deg 94deg, transparent 94deg 116deg,
+    rgba(176, 52, 104, 0.30) 116deg 134deg, transparent 134deg 360deg);
+}
+
+/* fragment — scattered white dots, the starry void (p_37, d_6) */
+[data-theme="fragment"].k::before {
+  background-image:
+    radial-gradient(circle 1.6px at 12% 18%, rgba(245,237,218,0.8) 98%, transparent),
+    radial-gradient(circle 1.1px at 28% 64%, rgba(245,237,218,0.55) 98%, transparent),
+    radial-gradient(circle 1.9px at 44% 32%, rgba(245,237,218,0.7) 98%, transparent),
+    radial-gradient(circle 1.2px at 58% 78%, rgba(245,237,218,0.5) 98%, transparent),
+    radial-gradient(circle 1.5px at 70% 12%, rgba(245,237,218,0.75) 98%, transparent),
+    radial-gradient(circle 1.0px at 82% 52%, rgba(245,237,218,0.5) 98%, transparent),
+    radial-gradient(circle 2.1px at 90% 84%, rgba(245,237,218,0.65) 98%, transparent),
+    radial-gradient(circle 1.3px at 8% 88%, rgba(245,237,218,0.55) 98%, transparent),
+    radial-gradient(circle 1.7px at 36% 92%, rgba(245,237,218,0.6) 98%, transparent),
+    radial-gradient(circle 1.2px at 64% 48%, rgba(245,237,218,0.45) 98%, transparent),
+    radial-gradient(circle 1.4px at 20% 40%, rgba(245,237,218,0.6) 98%, transparent),
+    radial-gradient(circle 1.0px at 50% 8%, rgba(245,237,218,0.5) 98%, transparent),
+    radial-gradient(circle 1.6px at 76% 30%, rgba(245,237,218,0.65) 98%, transparent),
+    radial-gradient(circle 1.1px at 94% 22%, rgba(245,237,218,0.5) 98%, transparent),
+    radial-gradient(circle 1.3px at 42% 60%, rgba(245,237,218,0.45) 98%, transparent);
+}
+
+/* sensorium — single warm light in the vast dark (p_34), umber ground */
+[data-theme="sensorium"].k {
+  --bg: #180410;
+  --bg-deep: #240a14;
+  --border-dark: #34141c;
+}
+[data-theme="sensorium"].k::before {
+  background: radial-gradient(circle 360px at 86% 82%,
+    rgba(232, 144, 40, 0.24) 0%, rgba(232, 120, 24, 0.10) 45%, transparent 70%);
+}
+
+
+/* ── Typography ─────────────────────────────────────────────────── */
+
+.k-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.k-sub {
+  font-family: var(--font-body);
+  font-size: 21px;
+  line-height: 1.6;
+  color: var(--light2);
+}
+
+.k-card .k-sub,
+.k-gate-card .k-sub { color: var(--ink3); }
+
+.k-tagline {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.k-lbl {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.k-lbl { color: var(--light2); }
+.k-card .k-lbl { color: var(--ink3); }
+
+
+/* ── Page-level rhythm ───────────────────────────────────────────── */
+
+.k-container > * + *,
+.k > .k-card + .k-card,
+.k > .k-card + .k-error,
+.k > .k-card + .k-notice,
+.k > .k-error + .k-notice,
+.k > .k-notice + .k-card,
+.k > .k-container > * + * {
+  margin-top: 24px;
+}
+
+.k-card > .k-btn-primary,
+.k-card > .k-btn-outline,
+.k-card > .k-btn-ghost {
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+
+/* ── Container ──────────────────────────────────────────────────── */
+
+.k-container { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; }
+
+
+/* ── Header ─────────────────────────────────────────────────────── */
+/* The header underline is the first painted boundary the user meets:
+   a hard wobbling edge, not a hairline. */
+
+.k-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 24px 18px;
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: none;
+}
+.k-header::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 5px;
+  background: var(--accent);
+  clip-path: polygon(0 38%, 6% 8%, 14% 52%, 23% 18%, 31% 60%, 40% 22%,
+    49% 55%, 58% 12%, 66% 48%, 75% 20%, 83% 58%, 91% 15%, 100% 45%,
+    100% 100%, 0 100%);
+}
+
+.k-header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.k-tool-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.k-tool-identity:hover { text-decoration: none; }
+
+.k-tool-logo { height: 24px; width: auto; display: block; }
+
+.k-tool-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--light);
+  letter-spacing: 0;
+}
+
+.k-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.k-header-user {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--light2);
+}
+
+.k-header-link, a.k-header-link {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  transition: color 0.2s;
+}
+.k-header-link:hover, a.k-header-link:hover { color: var(--light); text-decoration: none; }
+
+.k-wordmark {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--light3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.k-wordmark:hover { color: var(--light2); text-decoration: none; }
+
+
+/* ── Gate (registration) ────────────────────────────────────────── */
+
+.k-gate {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 40px 24px;
+  width: 100%;
+}
+
+.k-gate-card {
+  background: var(--surface);
+  border: none;
+  border-radius: 3px 18px 4px 14px;
+  padding: 48px 48px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  color: var(--ink);
+  box-shadow: 0 18px 60px rgba(0, 8, 24, 0.5);
+}
+
+.k-gate-card .k-title { margin-bottom: 8px; font-size: 28px; }
+.k-gate-card .k-sub { margin-bottom: 28px; font-size: 16px; color: var(--ink3); }
+
+
+/* ── Forms ───────────────────────────────────────────────────────── */
+
+.k-form-group {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.k-form-label {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.k-form-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--surface-border);
+  border-radius: 2px 8px 3px 6px;
+}
+.k-form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.k-char-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--char-count);
+  text-align: right;
+  margin-top: 5px;
+  display: block;
+}
+.k-card .k-char-count { color: var(--ink3); }
+
+.k-textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.6;
+}
+.k-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+/* Primary buttons are small saturated MASSES — irregular corners,
+   flat fill, confident type. */
+
+.k-btn-primary {
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 13px 31px;
+  border: none;
+  border-radius: 2px 12px 3px 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-radius 0.2s;
+  display: inline-block;
+  text-align: center;
+  background: var(--accent);
+  color: var(--light);
+}
+.k-btn-primary:hover {
+  background: var(--accent-hover);
+  border-radius: 10px 3px 12px 2px;
+  text-decoration: none;
+}
+.k-btn-primary:disabled {
+  background: var(--accent-disabled);
+  color: var(--light);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.k-btn-outline {
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 400;
+  padding: 10px 24px;
+  border: 1.5px solid var(--border-dark);
+  border-radius: 2px 10px 3px 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: var(--light2);
+}
+.k-btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.k-card .k-btn-outline,
+.k-gate-card .k-btn-outline {
+  border-color: var(--surface-border);
+  color: var(--ink3);
+}
+.k-card .k-btn-outline:hover,
+.k-gate-card .k-btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.k-btn-ghost {
+  font-family: var(--font-label);
+  font-size: 13px;
+  background: none;
+  border: none;
+  color: var(--light2);
+  cursor: pointer;
+  padding: 4px 10px;
+}
+.k-btn-ghost:hover { color: var(--light); }
+
+.k-card .k-btn-ghost,
+.k-gate-card .k-btn-ghost { color: var(--ink3); }
+.k-card .k-btn-ghost:hover,
+.k-gate-card .k-btn-ghost:hover { color: var(--ink); }
+
+
+/* ── Card ────────────────────────────────────────────────────────── */
+/* The working sheet — warm cream, irregular corners, floated on the
+   painted ground with real depth. Nothing is a clean rectangle. */
+
+.k-card {
+  background: var(--surface);
+  border: none;
+  border-radius: 3px 16px 4px 12px;
+  padding: 32px;
+  color: var(--ink);
+  box-shadow: 0 14px 48px rgba(0, 8, 24, 0.45);
+}
+
+
+/* ── Echo (user input display) ───────────────────────────────────── */
+
+.k-echo {
+  border: none;
+  border-left: 4px solid var(--surface-border);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-inner);
+  padding: 16px 20px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink2);
+  margin-bottom: 20px;
+}
+
+
+/* ── Verdict ─────────────────────────────────────────────────────── */
+
+.k-verdict { margin-bottom: 20px; margin-top: 4px; }
+
+.k-verdict-heading {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+
+/* ── Scores ──────────────────────────────────────────────────────── */
+/* Score fills are paint pulled across a track — flat, saturated,
+   with a slightly ragged leading edge. */
+
+.k-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.k-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.k-score-dim {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink3);
+  width: 120px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.k-score-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--score-track);
+  border-radius: 1px 4px 1px 4px;
+  overflow: hidden;
+}
+
+.k-score-fill {
+  height: 100%;
+  border-radius: 0 4px 2px 0;
+  background: var(--score-fill);
+  transition: width 0.4s ease;
+  clip-path: polygon(0 0, calc(100% - 3px) 0, 100% 35%, calc(100% - 2px) 70%, calc(100% - 4px) 100%, 0 100%);
+}
+
+.k-score-fill-accent { background: var(--accent); }
+
+.k-score-val {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink2);
+  width: 40px;
+  flex-shrink: 0;
+}
+
+
+/* ── Narrative ───────────────────────────────────────────────────── */
+/* The narrative bar is GOLD — this is the Language layer speaking.
+   It carries a drip at its foot (gravity is a force). */
+
+.k-narrative {
+  display: flex;
+  gap: 0;
+  margin-bottom: 24px;
+}
+
+.k-narrative-bar {
+  width: 5px;
+  flex-shrink: 0;
+  background: var(--layer-l);
+  border-radius: 2px 2px 4px 4px;
+  margin-right: 20px;
+  position: relative;
+}
+.k-narrative-bar::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  bottom: -14px;
+  width: 3px;
+  height: 14px;
+  background: linear-gradient(var(--layer-l), transparent);
+  border-radius: 0 0 3px 3px;
+}
+
+.k-narrative-body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+}
+
+.k-narrative-body p { margin-bottom: 12px; }
+.k-narrative-body p:last-child { margin-bottom: 0; }
+.k-narrative-body p:first-child { font-weight: 600; }
+
+
+/* ── Chips ────────────────────────────────────────────────────────── */
+
+.k-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.k-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 10px;
+  background: var(--surface-inner);
+  border: 1px solid var(--surface-border);
+  border-radius: 1px 7px 2px 6px;
+  color: var(--ink2);
+}
+
+.k-chip-accent {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+/* ── Behind the Curtain ──────────────────────────────────────────── */
+/* The curtain row sits on the boundary between result and pipeline —
+   so it WEARS the boundary: a tri-colour Q/R/L edge along its top. */
+
+.k-curtain-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px 14px;
+  margin-top: 28px;
+  background: var(--surface-inner);
+  border: none;
+  border-radius: 2px 10px 3px 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.18s ease;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+}
+.k-curtain-row::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--layer-q) 0%, var(--layer-q) 33%,
+    var(--layer-r) 33%, var(--layer-r) 66%,
+    var(--layer-l) 66%, var(--layer-l) 100%);
+}
+.k-curtain-row:hover { background: #e8e0cf; }
+
+.k-notice + .k-btn-primary,
+.k-notice + .k-btn-outline,
+.k-error  + .k-btn-primary,
+.k-error  + .k-btn-outline {
+  margin-top: 22px;
+}
+
+.k-curtain-text {
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink3);
+}
+
+.k-pill {
+  width: 31px;
+  height: 17px;
+  border-radius: 8.5px;
+  border: 1.5px solid var(--surface-border);
+  background: var(--surface);
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.k-pill-dot {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface-border);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.k-curtain-row[aria-expanded="true"] .k-pill {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.k-curtain-row[aria-expanded="true"] .k-pill-dot {
+  transform: translateX(13px);
+  background: var(--surface);
+}
+
+
+/* ── Pipeline (Q/R/L layers) ─────────────────────────────────────── */
+/* The structural heart. Each layer's mark is a small flat MASS in
+   its family colour — cobalt reads, red judges, gold narrates.
+   Boundaries between layers are hard wobbling edges, not hairlines:
+   the SDC split rendered in the painted language. */
+
+.k-pipeline {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+.k-pipeline.open {
+  max-height: 2000px;
+  opacity: 1;
+}
+
+.k-pipeline-head {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin: 20px 0 16px;
+}
+
+.k-layer {
+  display: flex;
+  gap: 16px;
+  padding: 18px 0;
+  position: relative;
+}
+
+/* the boundary between layers — a wobbling hard edge */
+.k-layer + .k-layer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--ink3);
+  opacity: 0.35;
+  clip-path: polygon(0 45%, 8% 10%, 17% 60%, 27% 20%, 36% 70%, 47% 15%,
+    56% 65%, 66% 25%, 76% 70%, 86% 18%, 94% 55%, 100% 30%,
+    100% 100%, 0 100%);
+}
+
+/* Layer marks — flat colour masses, irregular corners, family-coded */
+.k-layer-mark {
+  width: 28px;
+  height: 30px;
+  border-radius: 2px 9px 3px 7px;
+  border: none;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--light);
+  background: var(--ink3);
+}
+
+.k-layer:nth-child(1) .k-layer-mark,
+.k-layer-mark[data-layer="q"] { background: var(--layer-q); }
+.k-layer:nth-child(2) .k-layer-mark,
+.k-layer-mark[data-layer="r"] { background: var(--layer-r); }
+.k-layer:nth-child(3) .k-layer-mark,
+.k-layer-mark[data-layer="l"] { background: var(--layer-l); color: var(--ink); }
+
+/* Pipelines with a head element before the layers — keep family
+   coding correct when .k-pipeline-head is the first child */
+.k-pipeline-head + .k-layer .k-layer-mark { background: var(--layer-q); }
+.k-pipeline-head + .k-layer ~ .k-layer:nth-of-type(2) .k-layer-mark { background: var(--layer-r); color: var(--light); }
+.k-pipeline-head + .k-layer ~ .k-layer:nth-of-type(3) .k-layer-mark { background: var(--layer-l); color: var(--ink); }
+
+/* Connector — a thin drip falling from mark to mark */
+.k-layer:not(:last-child) .k-layer-mark::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 50px;
+  width: 2.5px;
+  height: calc(100% - 50px);
+  background: linear-gradient(var(--surface-border), transparent 92%);
+  border-radius: 0 0 2px 2px;
+}
+
+.k-layer-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.k-layer-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.k-layer-desc {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink3);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+
+/* ── Loading ─────────────────────────────────────────────────────── */
+/* Same a11y contract as koher-ui.css:
+   <div class="k-loading" role="status" aria-live="polite" aria-label="Loading">
+     <div class="k-loading-label">Analysing</div>
+     <div class="k-loading-bar" aria-hidden="true"></div>
+   </div> */
+
+.k-loading { text-align: center; }
+
+.k-loading-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--light3);
+  margin-bottom: 12px;
+}
+
+.k-loading-bar {
+  width: 200px;
+  height: 3px;
+  background: var(--border-dark);
+  overflow: hidden;
+  position: relative;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+.k-loading-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 28%;
+  background: var(--accent);
+  animation: k-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes k-sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(460%); }
+}
+
+.k-skel {
+  background: linear-gradient(90deg, var(--surface-inner) 25%, var(--surface) 50%, var(--surface-inner) 75%);
+  background-size: 200% 100%;
+  animation: k-shimmer 1.5s infinite;
+  border-radius: 2px 8px 2px 8px;
+}
+
+@keyframes k-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+
+/* ── Error / Notice ──────────────────────────────────────────────── */
+/* Errors arrive as red MASS — a flat saturated block, not a tinted
+   strip. Notices stay quieter (accent-tinted). */
+
+.k-error {
+  border: none;
+  background: var(--red);
+  padding: 16px 20px;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--light);
+  line-height: 1.5;
+  border-radius: 2px 12px 3px 10px;
+}
+.k-error strong { color: var(--amber); font-weight: 600; }
+
+.k-notice {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-bg);
+  padding: 14px 18px;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.6;
+  border-radius: 0 10px 3px 0;
+}
+.k-notice strong { color: var(--accent); font-weight: 600; }
+
+.k > .k-error, .k > .k-notice,
+.k > .k-container > .k-error,
+.k > .k-container > .k-notice,
+.k > main > .k-container > .k-error,
+.k > main > .k-container > .k-notice,
+.k > main > .k-error,
+.k > main > .k-notice {
+  color: var(--light);
+}
+.k > .k-notice,
+.k > .k-container > .k-notice,
+.k > main > .k-container > .k-notice,
+.k > main > .k-notice {
+  background: rgba(245, 237, 218, 0.07);
+}
+.k > main > .k-container > .k-error strong,
+.k > main > .k-container > .k-notice strong,
+.k > main > .k-error strong,
+.k > main > .k-notice strong {
+  color: var(--amber);
+}
+
+
+/* ── Three-state symbols ─────────────────────────────────────────── */
+
+.k-state-solid { color: var(--state-solid); }
+.k-state-solid::before { content: '●'; }
+
+.k-state-examine { color: var(--state-examine); }
+.k-state-examine::before { content: '◐'; }
+
+.k-state-attention { color: var(--accent); }
+.k-state-attention::before { content: '○'; }
+
+
+/* ── Footer ──────────────────────────────────────────────────────── */
+
+.k-footer {
+  padding: 20px 24px 16px;
+  border-top: none;
+  text-align: center;
+  position: relative;
+}
+.k-footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--border-dark);
+  clip-path: polygon(0 50%, 7% 15%, 15% 60%, 24% 20%, 33% 65%, 43% 18%,
+    52% 60%, 62% 22%, 71% 68%, 81% 20%, 90% 55%, 100% 28%,
+    100% 100%, 0 100%);
+}
+
+.k-footer-mark {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.k-footer-mark:hover { text-decoration: none; }
+
+.k-footer-tagline {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--light3);
+  margin-bottom: 4px;
+}
+
+.k-footer-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--light2);
+}
+.k-footer-link:hover { color: var(--light); text-decoration: none; }
+
+
+/* ── Themes ──────────────────────────────────────────────────────── */
+/* Accent families per tool. The ground devices live above (per-theme
+   .k::before). Sensorium also flips the ground to umber-black. */
+
+/* Coherence — teal (his own teal: p_18, p_27, p_16) */
+[data-theme="coherence"] {
+  --accent: #1e7a3c;
+  --accent-hover: #156030;
+  --accent-bg: rgba(30, 122, 60, 0.14);
+  --accent-disabled: #123c20;
+}
+/* teal fails contrast as text-on-cream at 14px — darken for ink roles */
+[data-theme="coherence"] .k-notice strong,
+[data-theme="coherence"] .k-card a { color: #156030; }
+
+/* Play Shape — gold (the warm light) */
+[data-theme="playshape"] {
+  --accent: #e87818;
+  --accent-hover: #b85c10;
+  --accent-bg: rgba(232, 120, 24, 0.13);
+  --accent-disabled: #6a3c10;
+}
+[data-theme="playshape"] .k-btn-primary { color: var(--ink); }
+[data-theme="playshape"] .k-notice strong,
+[data-theme="playshape"] .k-card a { color: #8a4a08; }
+
+/* Fragment Mapper — cobalt (the dominant) */
+[data-theme="fragment"] {
+  --accent: #b03468;
+  --accent-hover: #8a2850;
+  --accent-bg: rgba(176, 52, 104, 0.13);
+  --accent-disabled: #5a1c34;
+}
+
+/* Sensorium — amber on umber-black (the diya register) */
+[data-theme="sensorium"] {
+  --accent: #f09030;
+  --accent-hover: #c87820;
+  --accent-bg: rgba(232, 144, 40, 0.14);
+  --accent-disabled: #6a4418;
+}
+[data-theme="sensorium"] .k-btn-primary { color: var(--ink); }
+[data-theme="sensorium"] .k-notice strong,
+[data-theme="sensorium"] .k-card a { color: #8a5210; }
+
+
+/* ── Dark surface mode ───────────────────────────────────────────── */
+/* Same contract as koher-ui.css: .k-dark flips component surfaces;
+   the painted ground stays. */
+
+.k-dark {
+  --surface:        #241430;
+  --surface-border: #382050;
+  --surface-inner:  #180c20;
+  --ink:            #f5edda;
+  --ink2:           #c4b8c4;
+  --ink3:           #8a7c8a;
+  --score-track:    #382050;
+  --score-fill:     #604070;
+}
+
+[data-theme="sensorium"] .k-dark,
+.k-dark[data-theme="sensorium"] {
+  --surface:        #2c1018;
+  --surface-border: #48202c;
+  --surface-inner:  #1c0810;
+}
+
+.k-dark .k-chip {
+  background: var(--surface-inner);
+  border-color: var(--surface-border);
+  color: var(--ink2);
+}
+
+.k-dark .k-score-bar { background: var(--score-track); }
+
+.k-dark .k-form-input {
+  background: var(--surface-inner);
+  border-color: var(--surface-border);
+  color: var(--ink);
+}
+.k-dark .k-form-input::placeholder { color: var(--ink3); }
+.k-dark .k-form-input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.k-dark .k-curtain-row { background: var(--surface-inner); }
+.k-dark .k-curtain-row:hover { background: var(--surface-border); }
+
+
+/* ── Component states ────────────────────────────────────────────── */
+
+.k-narrative-streaming .k-narrative-body::after {
+  content: '▋';
+  display: inline-block;
+  color: var(--layer-l);
+  animation: k-cursor 0.9s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes k-cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.k-narrative-empty .k-narrative-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.k-narrative-empty .k-narrative-body::before,
+.k-narrative-empty .k-narrative-body::after {
+  content: '';
+  display: block;
+  height: 14px;
+  border-radius: 2px 8px 2px 8px;
+  background: var(--surface-inner);
+}
+
+.k-narrative-empty .k-narrative-body::before { width: 80%; }
+.k-narrative-empty .k-narrative-body::after  { width: 55%; }
+
+.k-form-input-error {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+.k-form-input-error:focus {
+  border-color: var(--error);
+  outline: none;
+}
+
+.k-form-error-msg {
+  font-family: var(--font-label);
+  font-size: 11px;
+  color: var(--error);
+  margin-top: 5px;
+  display: block;
+}
+
+.k-form-input:disabled,
+.k-form-input[disabled] {
+  background: var(--surface-inner);
+  color: var(--ink3);
+  border-color: var(--surface-border);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.k-btn-primary.k-btn-loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+  cursor: default;
+}
+
+.k-btn-primary.k-btn-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid rgba(245, 237, 218, 0.35);
+  border-top-color: var(--light);
+  border-radius: 50%;
+  animation: k-spin 0.7s linear infinite;
+}
+
+@keyframes k-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ── Editorial-register form variants (shared subset) ────────────── */
+/* The full editorial surface is NOT translated in v0.1 (see header).
+   These small form/button variants are included because tool
+   frontends use them outside the editorial register. */
+
+.k-btn-primary--small {
+  font-family: var(--font-label);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 2px 10px 3px 8px;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--light);
+  transition: background 0.15s ease;
+}
+.k-btn-primary--small:hover { background: var(--accent-hover); }
+[data-theme="playshape"] .k-btn-primary--small,
+[data-theme="sensorium"] .k-btn-primary--small { color: var(--ink); }
+
+.k-form-help {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink3);
+  margin-top: 6px;
+}
+.k-form-help a { color: var(--accent); }
+.k-form-help--ok { color: var(--state-solid); font-style: normal; }
+.k-form-help--error { color: var(--error); font-style: normal; }
+
+.k-form-optional {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink3);
+  font-size: 13px;
+}
+
+.k-form-input--error { border-color: var(--error); }
+.k-form-input--error:focus {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px var(--error-bg);
+}
+
+.k-form-error-text {
+  color: var(--error);
+  font-family: var(--font-body);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+
+/* ── Reduced motion ──────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .k-loading-bar::after,
+  .k-skel,
+  .k-narrative-streaming .k-narrative-body::after,
+  .k-btn-primary.k-btn-loading::after {
+    animation: none;
+  }
+}
+
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .k-container { padding: 20px 16px 48px; }
+  .k-gate-card { padding: 32px 20px; max-width: 100%; }
+  .k-card { padding: 20px; }
+  .k-title { font-size: 26px; }
+  .k-sub { font-size: 18px; }
+  .k-narrative-body { font-size: 16px; }
+  .k-score-dim { width: 80px; font-size: 10px; }
+  .k-loading-bar { width: 100%; max-width: 200px; }
+  .k-header { padding: 12px 16px 14px; }
+  .k-header-user { display: none; }
+}

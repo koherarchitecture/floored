@@ -1,0 +1,21 @@
+# Secrets — never commit
+.env
+.env.local
+floored-deploy.env
+floored-grounding-env.txt
+
+# Grounding logs (only produced when FLOORED_GROUNDING=on)
+grounding-logs/
+data/
+
+# Deps / build
+node_modules/
+*.tar
+
+# Backups / scratch
+*.bak
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

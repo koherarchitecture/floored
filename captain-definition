@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "dockerfileLines": [
+    "FROM node:20-alpine",
+    "WORKDIR /usr/src/app",
+    "COPY ./package.json ./package-lock.json ./",
+    "RUN npm install --omit=dev",
+    "COPY ./ ./",
+    "EXPOSE 8040",
+    "CMD [\"node\", \"server.js\"]"
+  ]
+}

@@ -1,0 +1,19 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <!--
+        Koher Favicon — Three Braid on dark ground
+        Optimised for 16–32px display
+    -->
+    <rect width="32" height="32" rx="6" fill="#2D3436"/>
+
+    <!-- Strand 1: Terracotta (left) -->
+    <path d="M 9 5 Q 16 10.5, 9 16 Q 2 21.5, 9 27"
+          fill="none" stroke="#C75B39" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Strand 2: Gold (centre) -->
+    <path d="M 16 5 Q 9 10.5, 16 16 Q 23 21.5, 16 27"
+          fill="none" stroke="#E8B86D" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Strand 3: Cream (right) -->
+    <path d="M 23 5 Q 16 10.5, 23 16 Q 30 21.5, 23 27"
+          fill="none" stroke="#F7F3ED" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+</svg>

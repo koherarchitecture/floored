@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floored — a reading game</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<meta name="theme-color" content="#08140e">
+<link rel="stylesheet" href="koher-ui-prayas.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@400;500;600;700&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════════════════
+   FLOORED — networked client · GEN-8 (frontend-design-prayas)
+   pine-ink-green ground · cadmium-RED flood at the crack
+   One console: YOU. The other player is on their own screen.
+   ════════════════════════════════════════════════════════════════ */
+:root{
+  --ground:#08140e; --ground-deep:#040c08; --panel:#0b1d13;
+  --green-live:#1c8a52; --mint:#5fe0c0; --red:#c01818; --red-hot:#e8261c;
+  --gold:#edb73a; --cream:#f1e7d2; --ink:#04100a; --muted:#8fb39e;
+}
+html,body{background:var(--ground);}
+body.k{background:var(--ground); color:var(--cream); font-family:'Khand',system-ui,sans-serif;
+  font-size:18px; line-height:1.45; min-height:100vh; overflow-x:hidden;}
+.mono{font-family:'Azeret Mono',monospace; font-size:.74em; letter-spacing:.02em;}
+body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:9000; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;}
+
+.stage{width:80vw; max-width:1500px; min-height:78vh; margin:0 auto; padding:34px clamp(20px,3vw,60px) 104px; position:relative; z-index:1;}
+@media(max-width:760px){.stage{width:92vw;}}
+.screen{display:none; animation:settle .5s ease both;}
+.screen.on{display:block;}
+@keyframes settle{from{opacity:0; transform:translateY(12px);}to{opacity:1; transform:none;}}
+
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  font-family:'Azeret Mono',monospace; font-size:11px; letter-spacing:.1em; color:var(--muted); margin-bottom:8px;}
+.topbar .who{color:var(--mint);}
+.topbar a{color:var(--muted); text-decoration:underline;}
+.gchip{font-family:'Azeret Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#e7a23c; background:rgba(231,162,60,.10); border:1px solid rgba(231,162,60,.5); padding:3px 9px; margin-right:12px; cursor:help;}
+.buildstamp{position:fixed; bottom:9px; right:12px; z-index:5; font-family:'Azeret Mono',monospace; font-size:10px; letter-spacing:.12em; color:#86a08f; opacity:.9; user-select:none;}
+.buildstamp.stale{color:#e7a23c; background:rgba(231,162,60,.12); border:1px solid rgba(231,162,60,.5); padding:4px 10px; cursor:pointer; font-size:11px; text-transform:uppercase;}
+/* wide, strong stage — the image board + brand fill the width; prose keeps a readable measure */
+.readout, .inq, .result, textarea.rta, .k textarea{max-width:780px;}
+.sub, .note{max-width:64ch;}
+
+h1.brand{font-weight:700; font-size:clamp(56px,15vw,148px); line-height:.84; letter-spacing:-.015em; color:var(--cream); margin:5vh 0 0;}
+h1.brand .o{color:var(--red-hot);}
+.tagline{font-size:clamp(20px,3.2vw,27px); color:var(--muted); max-width:42ch; margin:20px 0 0;}
+.diffdial{margin:22px 0 4px;}
+.difflabel{display:block; font-family:'Azeret Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--mint); margin-bottom:8px;}
+.diffbtns{display:inline-flex; box-shadow:inset 0 0 0 1px #1c3326; border-radius:5px; overflow:hidden;}
+.diffbtn{background:#0e1d16; color:#8fb39e; border:none; padding:9px 20px; font-family:'Khand',sans-serif; font-size:17px; cursor:pointer; box-shadow:none; border-radius:0;}
+.diffbtn.on{background:#d83860; color:#f1e7d2;}
+.diffhint{display:block; color:#5e7a6a; font-size:13.5px; margin-top:8px;}
+.eyebrow{font-family:'Azeret Mono',monospace; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold);}
+h2{font-weight:600; font-size:clamp(24px,5vw,34px); line-height:1; margin:0 0 4px;}
+.sub{color:var(--muted); margin-bottom:20px;}
+
+.yesdot{display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--gold);
+  animation:pulse 2.6s ease-in-out infinite; vertical-align:middle;}
+.yesdot.spent{background:#3a2f16; animation:none;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(237,183,58,.5);}50%{box-shadow:0 0 0 8px rgba(237,183,58,0);}}
+
+button{font-family:'Khand',sans-serif; font-weight:600; font-size:18px; cursor:pointer; border:none;}
+.btn{background:var(--gold); color:var(--ink); padding:11px 26px; clip-path:polygon(2% 6%,99% 0,100% 92%,1% 100%); transition:transform .14s,filter .14s;}
+.btn:hover{transform:translateY(-2px); filter:brightness(1.08);}
+.btn.ghost{background:transparent; color:var(--mint); box-shadow:inset 0 0 0 1.5px var(--mint);}
+.btn.accept{background:var(--red); color:var(--cream);}
+.btn:disabled{opacity:.38; cursor:not-allowed; transform:none;}
+.row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:22px;}
+input[type=text]{font-family:'Khand',sans-serif; font-size:22px; background:var(--ground-deep); color:var(--cream);
+  border:none; box-shadow:inset 0 0 0 1.5px var(--green-live); padding:10px 16px; width:200px; text-transform:uppercase;}
+input#nameField{text-transform:none;}
+
+.k textarea, textarea.rta{width:100%; min-height:84px; font-family:'Khand',sans-serif; font-size:20px; line-height:1.4;
+  background:var(--cream); color:var(--ink); caret-color:var(--red); border:none; padding:14px 16px; resize:vertical;
+  clip-path:polygon(0 2%,99% 0,100% 98%,1% 100%);}
+.k textarea::placeholder, textarea.rta::placeholder{color:#7d7460;}
+
+.codebig{font-family:'Azeret Mono',monospace; font-weight:500; font-size:clamp(40px,12vw,76px); letter-spacing:.18em;
+  color:var(--gold); margin:10px 0;}
+.statusline{font-family:'Azeret Mono',monospace; font-size:13px; color:var(--mint); letter-spacing:.04em;}
+.waiting{color:var(--mint); font-family:'Azeret Mono',monospace; font-size:14px; padding:26px 0; letter-spacing:.06em;}
+.empty{color:#5e7a6a; font-size:14px; font-family:'Azeret Mono',monospace;}
+.errbar{background:rgba(192,24,24,.18); color:var(--cream); font-family:'Azeret Mono',monospace; font-size:13px;
+  padding:9px 13px; margin:10px 0; box-shadow:inset 0 0 0 1px var(--red); display:none;}
+.errbar.on{display:block;}
+
+.pool{display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;}
+.card{width:168px; background:var(--panel); box-shadow:inset 0 0 0 1px #1c3326; cursor:pointer; overflow:hidden;
+  transition:transform .14s, box-shadow .14s; position:relative;}
+@media(max-width:760px){.card{width:46vw;}}
+.card .pic{height:128px; overflow:hidden; background:#0a1c12; display:flex; align-items:center; justify-content:center;}
+.card .pic img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.92);}
+.card .cap{font-size:12.5px; line-height:1.15; color:var(--muted); padding:7px 8px 9px;}
+.card:hover{transform:translateY(-3px);}
+.card.picked{box-shadow:inset 0 0 0 2.5px var(--gold);}
+.card.picked::after{content:"✓"; position:absolute; top:4px; right:6px; color:var(--gold); font-weight:700;}
+
+.block{margin:18px 0;}
+.blabel{font-family:'Azeret Mono',monospace; font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--gold); margin-bottom:7px;}
+.readout{background:var(--cream); color:var(--ink); padding:16px 18px; clip-path:polygon(0 2%,99% 0,100% 98%,1% 100%);}
+.readout .phrases{font-size:19px; line-height:1.42;}
+/* three labelled beats — the place / the work / the friction (grounding 27 Jun: the read was read as "one big sentence") */
+.readout .beat{font-size:18px; line-height:1.4; padding:7px 0; border-top:1px solid rgba(4,16,10,.12);}
+.readout .beat:first-child{border-top:none; padding-top:0;}
+.beatlbl{display:inline-block; font-family:'Azeret Mono',monospace; font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:#a14a5e; margin-right:8px; vertical-align:1px;}
+/* direction tags — which way a read points (grounding 27 Jun: whose-pile / whose-read confusion) */
+.dirtag{display:inline-block; font-family:'Azeret Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; padding:2px 7px; margin-right:9px; vertical-align:2px;}
+.dirtag.t{color:var(--mint); box-shadow:inset 0 0 0 1px rgba(95,224,192,.5);}
+.dirtag.y{color:var(--gold); box-shadow:inset 0 0 0 1px rgba(237,183,58,.5);}
+.ihint{font-family:'Azeret Mono',monospace; font-size:11.5px; color:#5e7a6a; margin-top:7px; line-height:1.45;}
+.curtain-toggle{font-family:'Azeret Mono',monospace; font-size:11.5px; letter-spacing:.08em; color:var(--mint);
+  background:none; box-shadow:none; padding:6px 0; text-decoration:underline;}
+.curtain{display:none; margin-top:8px; border-left:3px solid var(--green-live); padding:10px 0 10px 13px;
+  font-family:'Azeret Mono',monospace; font-size:11.5px; line-height:1.65; color:var(--muted);}
+.curtain.open{display:block;}
+.curtain .q{color:var(--mint);} .curtain .r{color:var(--red-hot);} .curtain .l{color:var(--gold);} .curtain b{color:var(--cream); font-weight:500;}
+
+.inq{background:var(--panel); padding:12px 13px; margin-bottom:8px; clip-path:polygon(0 3%,99% 0,100% 97%,1% 100%);}
+.inqtext{font-size:18px; color:var(--cream); margin-bottom:9px; line-height:1.3;}
+.inqbtns{display:flex; gap:8px; flex-wrap:wrap;}
+.inqbtns .btn{padding:7px 13px; font-size:15px;}
+
+/* full-screen FLOOD on the crack */
+#flood{position:fixed; inset:0; z-index:8000; pointer-events:none; display:none;
+  background:radial-gradient(120% 90% at 50% 55%, var(--red-hot), var(--red) 55%, #6e0606 100%); clip-path:circle(0% at 50% 55%);}
+#flood.go{display:block; animation:flood 1s cubic-bezier(.7,0,.3,1) forwards;}
+@keyframes flood{to{clip-path:circle(150% at 50% 55%);}}
+.floored-card{position:fixed; inset:0; z-index:8100; display:none; align-items:center; justify-content:center;
+  flex-direction:column; text-align:center; padding:30px; color:var(--cream);}
+.floored-card.on{display:flex; animation:settle .7s .3s ease both;}
+.floored-card .who{font-family:'Azeret Mono',monospace; letter-spacing:.2em; text-transform:uppercase; color:#ffd98a; margin-bottom:10px;}
+.floored-card .big{font-weight:700; font-size:clamp(54px,13vw,120px); line-height:.85;}
+.floored-card .read{font-size:clamp(21px,4vw,29px); max-width:24ch; margin:20px 0 28px; line-height:1.3;}
+
+.result{background:var(--ground-deep); padding:20px 22px; margin:12px 0; box-shadow:inset 0 0 0 1px #1c3326; clip-path:polygon(0 2%,99% 0,100% 98%,1% 100%);}
+.result .who{font-family:'Azeret Mono',monospace; font-size:12px; letter-spacing:.14em; color:var(--gold); text-transform:uppercase;}
+.result .read{font-size:23px; line-height:1.35; color:var(--cream); margin-top:6px;}
+.note{font-family:'Azeret Mono',monospace; font-size:11.5px; color:#5e7a6a; margin-top:34px; line-height:1.6; border-top:1px solid #15281d; padding-top:14px;}
+
+/* ── duel: private pile + exchange (readings carry their pile's thumbnails) ── */
+.faint{color:#5e7a6a;}
+.thumbs{display:grid; grid-template-columns:repeat(auto-fill,minmax(66px,1fr)); gap:6px; margin:8px 0 2px;}
+.thumb{aspect-ratio:1; overflow:hidden; box-shadow:inset 0 0 0 1px #1c3326;}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+/* your own pile + the machine's read, private to you */
+.mine{max-width:980px; margin:8px auto 0; background:var(--panel); box-shadow:inset 0 0 0 1px #1c3326; padding:16px 18px;}
+.aimirror{margin-top:12px;}
+/* the exchange — messaging-style: YOUR bubbles right, the other player's left */
+.exchange{max-width:980px; margin:26px auto 0;}
+.timeline{display:flex; flex-direction:column; gap:12px;}
+.timeline .empty{text-align:center; padding:40px 0;}
+.msg{display:flex;}
+.msg.me{justify-content:flex-end;}
+.msg.them{justify-content:flex-start;}
+.bubble{max-width:74%; padding:11px 14px 12px; background:#0e1d16; box-shadow:inset 0 0 0 1px #1c3326;}
+.msg.me .bubble{background:#16140c; box-shadow:inset 0 0 0 1px #3a3320;}
+.btag{display:block; font-family:'Azeret Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--mint); margin-bottom:6px;}
+.msg.me .btag{color:var(--gold);}
+/* mint is unreadable on the cream readout — use a dark teal there (heading keeps its identity, reads on cream) */
+.readout .btag{color:#0b5d46;}
+.bsaid{font-family:'Khand',sans-serif; font-size:16px; line-height:1.42; color:var(--cream,#e7ddc9);}
+.bclue{color:var(--mint); font-style:italic;}
+.baccept{color:var(--red-hot); font-weight:600;}
+.bubble .thumbs{grid-template-columns:repeat(auto-fill,minmax(54px,1fr)); margin:2px 0 8px;}
+/* the "now" — your move */
+.now{max-width:980px; margin:28px auto 0; display:flex; flex-direction:column; gap:16px;}
+.act{background:var(--panel); box-shadow:inset 0 0 0 1px #1c3326; padding:16px 18px;}
+.actlabel{font-family:'Azeret Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:10px;}
+.endbar{max-width:980px; margin:24px auto 0; text-align:center;}
+/* ── centred footer: Koher symbol + wordmark ── */
+.kfoot{width:80vw; max-width:1500px; margin:40px auto 0; padding:22px 44px 40px; text-align:center; border-top:1px solid #15281d;}
+@media(max-width:760px){.kfoot{width:92vw;}}
+.kfoot img{height:46px; width:auto; border-radius:9px; opacity:.92;}
+.kfoot .ftag{display:block; margin-top:9px; font-family:'Azeret Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#5e7a6a;}
+</style>
+</head>
+
+<body class="k" data-theme="coherence">
+<div id="flood"></div>
+<div class="floored-card" id="flooredCard">
+  <div class="who" id="flooredWho"></div>
+  <div class="big">FLOOR<span style="color:#ffd98a">ED</span></div>
+  <div class="read" id="flooredRead"></div>
+  <button class="btn" id="flooredNext">keep playing</button>
+</div>
+
+<!-- ── ONBOARDING — SVG walkthrough (the 5 beats, with arrows + labels) ── -->
+<style>
+#onboard{position:fixed; inset:0; z-index:9000; display:none; background:rgba(6,16,11,.97); overflow-y:auto; padding:30px 16px 56px;}
+#onboard.on{display:block;}
+.ob-wrap{max-width:680px; margin:0 auto;}
+.ob-head{text-align:center; margin-bottom:22px;}
+.ob-head h2{font-family:'Khand',sans-serif; font-weight:700; font-size:clamp(30px,8vw,54px); line-height:.9; margin:0; color:var(--cream);}
+.ob-head h2 .o{color:#d83860;}
+.ob-head p{color:var(--mint); font-family:'Azeret Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; margin:9px 0 0; overflow-wrap:break-word;}
+.ob-step{background:#0e1d16; box-shadow:inset 0 0 0 1px #1c3326; padding:16px 16px 18px; margin-bottom:14px; clip-path:polygon(0 1.5%,99.6% 0,100% 98.5%,.4% 100%);}
+.ob-step .n{font-family:'Azeret Mono',monospace; font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:#d83860;}
+.ob-step h3{font-family:'Khand',sans-serif; font-weight:600; font-size:21px; color:var(--cream); margin:2px 0 4px; line-height:1.05;}
+.ob-step p{color:#cdbfa6; font-size:15.5px; line-height:1.42; margin:0 0 12px;}
+.ob-step svg{width:100%; height:auto; display:block;}
+.ob-foot{text-align:center; margin-top:6px;}
+.ob-skip{display:block; margin:14px auto 0; color:#5e7a6a; font-family:'Azeret Mono',monospace; font-size:11px; text-decoration:underline; background:none; box-shadow:none; border:none; cursor:pointer;}
+/* ── iconic onboarding (4 Jul rebuild): big glyphs carry the loop, near-zero prose — for a non-reader ── */
+.ob-flow{margin:4px 0 10px;}
+.ob-beat{position:relative; background:#0e1d16; box-shadow:inset 0 0 0 1px #1c3326; padding:20px 20px 18px; display:grid; grid-template-columns:76px 1fr; column-gap:18px; row-gap:12px; align-items:center; clip-path:polygon(0 2%,99.5% 0,100% 98%,.5% 100%);}
+.ob-glyph{font-size:56px; line-height:1; text-align:center; filter:drop-shadow(0 3px 7px rgba(0,0,0,.55));}
+.ob-beat .num{font-family:'Azeret Mono',monospace; font-size:11px; color:var(--mint); letter-spacing:.24em; display:block; margin-bottom:1px;}
+.ob-beat h3{font-family:'Khand',sans-serif; font-weight:700; font-size:clamp(30px,8vw,40px); line-height:.9; color:var(--cream); margin:0; text-transform:uppercase; letter-spacing:.005em;}
+.ob-beat h3 .hot{color:#d83860;}
+.ob-beat .g{color:#cdbfa6; font-size:14.5px; line-height:1.34; margin:6px 0 0;}
+.ob-beat .g b{color:var(--cream);} .ob-beat .g .no{color:#d83860;}
+.ob-mini{grid-column:1 / -1;}
+.ob-mini svg{width:100%; height:auto; display:block;}
+.ob-drip{display:flex; justify-content:center;}
+.ob-drip svg{width:16px; height:26px; display:block;}
+.ob-ends{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:2px 0 0;}
+.ob-end{background:#0e1d16; box-shadow:inset 0 0 0 1px #1c3326; padding:14px 15px; display:grid; grid-template-columns:auto 1fr; gap:11px; align-items:center;}
+.ob-end.acc{box-shadow:inset 0 0 0 1.5px #d83860;}
+.ob-end .ei{font-size:30px; line-height:1;}
+.ob-end .et{font-size:13px; color:#cdbfa6; line-height:1.3;}
+.ob-end .et b{color:var(--cream); display:block; font-family:'Khand',sans-serif; font-weight:600; font-size:17px; letter-spacing:.01em;}
+.ob-miss{text-align:center; color:#5e7a6a; font-family:'Azeret Mono',monospace; font-size:10.5px; letter-spacing:.08em; margin:9px 0 0;}
+.ob-trick{text-align:center; color:#8fb39e; font-size:13.5px; line-height:1.45; margin:14px 6px 0;}
+.ob-trick b{color:var(--cream);}
+/* narrow-phone safety: let grid children shrink so nothing overflows the viewport */
+.ob-wrap{width:100%; box-sizing:border-box;}
+.ob-beat, .ob-ends{max-width:100%; box-sizing:border-box;}
+.ob-beat > *, .ob-end > *{min-width:0;}
+.ob-mini{min-width:0; overflow:hidden;}
+.ob-mini svg, .ob-drip svg{max-width:100%;}
+.ob-onenote{grid-column:1 / -1; text-align:center; color:#8fb39e; font-size:12.5px; line-height:1.4; margin-top:4px; border-top:1px dashed #2a4636; padding-top:9px;}
+.ob-onenote b{color:var(--cream);}
+.htp{color:var(--mint); font-size:15px; text-decoration:underline; cursor:pointer; background:none; box-shadow:none; border:none; font-family:'Khand',sans-serif; padding:0;}
+</style>
+<div id="onboard"><div class="ob-wrap">
+  <div class="ob-head"><h2>FL<span class="o">OO</span>RED</h2><p>two players · <b>read each other</b></p></div>
+
+  <div class="ob-flow">
+
+    <div class="ob-beat">
+      <div class="ob-glyph">👆</div>
+      <div><span class="num">STEP 1</span><h3>Pick</h3><p class="g">Tap <b>3 or more things</b> that pull at you. No reason needed — your picks stay <b>private</b>.</p></div>
+      <div class="ob-mini"><svg viewBox="0 0 360 52" role="img" aria-label="three tiles picked from a row">
+        <g fill="#16281d" stroke="#1c3326"><rect x="6" y="9" width="42" height="34" rx="3"/><rect x="55" y="9" width="42" height="34" rx="3"/><rect x="104" y="9" width="42" height="34" rx="3"/><rect x="153" y="9" width="42" height="34" rx="3"/><rect x="202" y="9" width="42" height="34" rx="3"/><rect x="251" y="9" width="42" height="34" rx="3"/><rect x="300" y="9" width="42" height="34" rx="3"/></g>
+        <g fill="none" stroke="#d83860" stroke-width="2.5"><rect x="55" y="9" width="42" height="34" rx="3"/><rect x="153" y="9" width="42" height="34" rx="3"/><rect x="251" y="9" width="42" height="34" rx="3"/></g>
+        <g fill="#d83860" font-family="monospace" font-size="12" font-weight="bold"><text x="90" y="23">✓</text><text x="188" y="23">✓</text><text x="286" y="23">✓</text></g></svg></div>
+    </div>
+
+    <div class="ob-drip"><svg viewBox="0 0 20 30" role="presentation"><path d="M10 0 V21" stroke="#5fe0c0" stroke-width="2" fill="none"/><polygon points="4,19 10,30 16,19" fill="#5fe0c0"/></svg></div>
+
+    <div class="ob-beat">
+      <div class="ob-glyph">🤖</div>
+      <div><span class="num">STEP 2</span><h3>Your AI pictures<br>a person</h3><p class="g">You <b>never see</b> their things. Your AI shows you a little <b>scene</b> — a person who does things the way they do — never the answer.</p></div>
+      <div class="ob-mini"><svg viewBox="0 0 360 104" role="img" aria-label="their hidden pile becomes a little scene of a person doing something, in three lines">
+        <text x="6" y="20" fill="#8fb39e" font-family="monospace" font-size="9">their pile 🔒</text>
+        <g fill="#0e1d16" stroke="#3a3320"><rect x="6" y="30" width="30" height="26" rx="3"/><rect x="40" y="30" width="30" height="26" rx="3"/><rect x="74" y="30" width="30" height="26" rx="3"/></g>
+        <path d="M112 44 H150" stroke="#d83860" stroke-width="2" fill="none"/><polygon points="146,39 157,44 146,49" fill="#d83860"/>
+        <rect x="164" y="4" width="190" height="96" rx="4" fill="#f1e7d2" stroke="#d83860"/>
+        <g font-family="monospace" font-size="7.5" fill="#a14a5e" letter-spacing="1"><text x="176" y="24">DOING</text><text x="176" y="54">HOW THEY GO</text><text x="176" y="84">HEADING</text></g>
+        <g fill="#2c241a" font-family="sans-serif" font-size="10"><text x="176" y="38">Watering a row of plants.</text><text x="176" y="68">Slow, steady hands.</text><text x="176" y="98">Pauses to watch them drip.</text></g></svg></div>
+      <div class="ob-onenote">these three lines are <b>one</b> little scene of a person doing something — you say what it reminds you of about <b>your friend</b>.</div>
+    </div>
+
+    <div class="ob-drip"><svg viewBox="0 0 20 30" role="presentation"><path d="M10 0 V21" stroke="#5fe0c0" stroke-width="2" fill="none"/><polygon points="4,19 10,30 16,19" fill="#5fe0c0"/></svg></div>
+
+    <div class="ob-beat">
+      <div class="ob-glyph">💬</div>
+      <div><span class="num">STEP 3</span><h3>Read<br>each <span class="hot">other</span></h3><p class="g">Say what the scene reminds you of about <b>them</b>. <span class="no">No</span> right answer; <b>they talk back</b>, and you refine it together.</p></div>
+      <div class="ob-mini"><svg viewBox="0 0 360 46" role="img" aria-label="you offer a read out loud">
+        <rect x="6" y="6" width="330" height="30" rx="15" fill="#f1e7d2" stroke="#d83860"/>
+        <text x="20" y="26" fill="#04100a" font-family="sans-serif" font-size="12.5">“That's you — patient, you take your time…”</text>
+        <polygon points="30,35 30,45 46,35" fill="#f1e7d2"/></svg></div>
+    </div>
+
+  </div>
+
+  <div class="ob-ends">
+    <div class="ob-end acc"><div class="ei">✦</div><div class="et"><b>Floored</b>a read of you lands so well you keep it — no score, keep playing</div></div>
+    <div class="ob-end"><div class="ei">💬</div><div class="et"><b>Talk back</b>mostly you just respond — guide them, riff, redirect</div></div>
+  </div>
+  <p class="ob-miss">no winner, no score — close when you're both done</p>
+
+  <p class="ob-trick"><b>Hold it loosely.</b> Too fixed and nothing fits; too open and you grab the obvious. And read what <i>they</i> picked — not what you would.</p>
+
+  <div class="ob-foot"><button class="btn" id="obDone">got it — let's play</button></div>
+  <button class="ob-skip" id="obSkip">skip</button>
+</div></div>
+
+<div class="stage">
+  <div class="topbar">
+    <a href="/" style="color:inherit;text-decoration:none">FL<span style="color:var(--red-hot)">OO</span>RED</a>
+    <span><span id="gchip" class="gchip" hidden title="Grounding mode is on — this private dev session is logged for tuning. The public game logs nothing.">● grounding</span><span class="who" id="meName">…</span> · <a href="/logout">sign out</a></span>
+  </div>
+  <div class="errbar" id="err"></div>
+
+  <!-- 0 · LOBBY (create / join) -->
+  <section class="screen on" id="s-lobby">
+    <h1 class="brand">FL<span class="o">OO</span>RED</h1>
+    <p class="tagline">Two players, two screens. You each pick things that pull at you; your private AI shows you a little scene &mdash; a person who does things the way the other does, never the answer. You read each other and talk it out &mdash; and when a read lands so well someone keeps it, they're <b>floored</b>. No score; the point is the two of you.</p>
+    <div class="diffdial">
+      <span class="difflabel">difficulty &mdash; how cross-cutting the pile is (the read stays just as rich)</span>
+      <div class="diffbtns" id="diffBtns">
+        <button class="diffbtn" data-d="1">gentle</button>
+        <button class="diffbtn on" data-d="2">normal</button>
+        <button class="diffbtn" data-d="3">tough</button>
+      </div>
+      <span class="diffhint" id="diffHint">normal &mdash; a mildly cross-cutting pile; a fair read</span>
+    </div>
+    <div class="row">
+      <button class="btn" id="createBtn">make a game &rarr;</button>
+    </div>
+    <p style="margin:12px 0 0"><button class="htp" id="htpBtn">how to play &#8599;</button></p>
+    <div class="block">
+      <div class="blabel">or join with a code</div>
+      <div class="row">
+        <input type="text" id="codeField" placeholder="CODE" maxlength="4">
+        <button class="btn ghost" id="joinBtn">join</button>
+      </div>
+    </div>
+    <p class="note">Two real people, each on their own screen. Make a game, share the code with the person you're playing against, and play when you're both in. <span id="logNoteLobby">Nothing is logged.</span></p>
+  </section>
+
+  <!-- 1 · WAITING (host has a code, waiting for partner) -->
+  <section class="screen" id="s-wait">
+    <div class="eyebrow">your game is open</div>
+    <h2>Share this code</h2>
+    <p class="sub">The other player signs in and enters this on their screen.</p>
+    <div class="codebig" id="waitCode">····</div>
+    <div class="statusline" id="waitStatus">waiting for the other player…</div>
+    <p class="note">When they join, you'll both drop into the pick phase together.</p>
+  </section>
+
+  <!-- 2 · PICK -->
+  <section class="screen" id="s-pick">
+    <div class="eyebrow">tap what pulls at you</div>
+    <h2>Pick the things that pull at you</h2>
+    <p class="sub" id="pickSub">Whatever pulls at you &mdash; no reason needed. The other player can't see your picks. At least three, then lock in.</p>
+    <div class="pool" id="poolBox"></div>
+    <div class="row">
+      <button class="btn" id="lockBtn" disabled>lock in (0) ✓</button>
+      <span class="statusline" id="pickStatus"></span>
+    </div>
+  </section>
+
+  <!-- 3 · DUEL -->
+  <section class="screen" id="s-duel">
+    <div class="eyebrow" id="duelEyebrow">read each other · talk it out · floored when a read lands</div>
+    <h2 id="duelHead">Floored</h2>
+    <div id="duelBody"></div>
+  </section>
+
+  <!-- 4 · RESULTS -->
+  <section class="screen" id="s-results">
+    <div class="eyebrow" id="resEyebrow">that was good</div>
+    <h2 id="resHead">What you read in each other</h2>
+    <p class="sub" id="resSub">No score, no winner &mdash; the reads that landed, and both piles revealed.</p>
+    <div id="resultsBox"></div>
+    <div class="row"><button class="btn" id="againBtn">play again</button></div>
+    <p class="note"><span id="logNoteRes">Nothing here was logged.</span> No score to keep &mdash; play again whenever you like.</p>
+  </section>
+</div>
+
+<footer class="kfoot">
+  <a href="https://koher.app" target="_blank" rel="noopener"><img src="koher-logo.svg" alt="Koher"></a>
+  <span class="ftag">a <a href="https://koher.app" target="_blank" rel="noopener" style="color:inherit">Koher</a> game</span>
+  <a href="/about" style="display:inline-block;margin-top:12px;font-family:'Khand',sans-serif;font-size:15px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:underline">About — concept, rules &amp; why</a>
+</footer>
+
+<div id="buildStamp" class="buildstamp" hidden></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="tandem-client.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
