@@ -45,7 +45,7 @@ Pick-privacy is load-bearing: you never see the other's tiles — only the descr
 
 ## Privacy
 
-No game logging. Rooms are in-memory and ephemeral — no database, no writes of picks or readings, no telemetry, no analytics. When a room empties it is dropped. Optional grounding logging exists for private, consented tuning sessions only and is **off by default** (`FLOORED_GROUNDING`); leave it off and nothing about a game is ever written to disk.
+No game logging. Rooms are in-memory and ephemeral — no database, no writes of picks or readings; the game itself records nothing. When a room empties it is dropped. (The hosted site at `floored-demo.koher.app` keeps an anonymous, aggregate pageview count via a self-hosted first-party analytics service — no per-person identity, no IP stored, no third-party trackers — which never touches game content.) Optional grounding logging exists for private, consented tuning sessions only and is **off by default** (`FLOORED_GROUNDING`); leave it off and nothing about a game is ever written to disk.
 
 ## Configuration
 
